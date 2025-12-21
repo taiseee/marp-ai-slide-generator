@@ -1,0 +1,54 @@
+<!-- 2軸マトリクス上のプラン配置スライド（10×9メッシュ版） -->
+<div>
+  <h2 class="text-2xl font-bold text-gray-800">{{{title}}}</h2>
+  <div class="flex flex-1 gap-2">
+    <!-- Y軸ラベル -->
+    <div class="flex flex-col justify-between text-2xs font-medium text-gray-500 py-4 w-16">
+      <span class="text-right">{{{yAxisTop}}}</span>
+      <div class="flex items-center gap-1">
+        <span class="text-xs font-bold text-gray-700">{{{yAxisLabel}}}</span>
+      </div>
+      <span class="text-right">{{{yAxisBottom}}}</span>
+    </div>
+    <!-- マトリクス本体 -->
+    <div class="flex-1 flex flex-col">
+      <div class="flex-1 bg-gradient-to-br from-amber-50 via-orange-50 to-orange-100 rounded-lg p-3">
+        <!-- 10×9グリッド -->
+        <div class="grid grid-cols-10 grid-rows-9 gap-1 h-full">
+          {{#each plans}}
+          <!-- プランボックス -->
+          <div class="{{{gridPosition}}} bg-white border-2 border-{{{color}}}-{{{borderShade}}} rounded-lg shadow-sm p-2 flex flex-col justify-center">
+            <p class="text-xs font-bold text-{{{color}}}-700 mb-1">{{{name}}}</p>
+            {{#if description}}<p class="text-2xs text-gray-600 mb-1">{{{description}}}</p>{{/if}}
+            {{#if example}}<p class="text-3xs text-gray-600 mb-1">{{{example}}}</p>{{/if}}
+          </div>
+          {{#if extra}}
+          <!-- 追加情報（ロゴ・価格など） -->
+          <div class="{{{extra.gridPosition}}} flex flex-col items-{{{extra.align}}} justify-center gap-1">
+            {{#if extra.logos}}
+            <div class="flex items-center gap-1">
+              {{#each extra.logos}}
+              <img src="{{{this.src}}}" class="h-6 w-6 object-contain">
+              {{/each}}
+            </div>
+            {{/if}}
+            {{#if extra.price}}
+            <p class="text-xs text-gray-500 {{#if extra.priceMargin}}{{{extra.priceMargin}}}{{else}}ml-2{{/if}} underline mb-1">{{{extra.price}}}</p>
+            {{/if}}
+            {{#if extra.description}}
+            <p class="text-2xs text-gray-500 {{#if extra.descriptionMargin}}{{{extra.descriptionMargin}}}{{else}}ml-2{{/if}} mb-1">{{{extra.description}}}</p>
+            {{/if}}
+          </div>
+          {{/if}}
+        {{/each}}
+        </div>
+      </div>
+      <!-- X軸ラベル -->
+      <div class="flex justify-between items-center text-2xs font-medium text-gray-500 pt-2">
+        <span>{{{xAxisLeft}}}</span>
+        <span class="text-xs font-bold text-gray-700">{{{xAxisLabel}}}</span>
+        <span>{{{xAxisRight}}}</span>
+      </div>
+    </div>
+  </div>
+</div>

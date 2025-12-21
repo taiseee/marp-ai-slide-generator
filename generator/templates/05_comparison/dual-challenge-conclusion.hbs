@@ -1,0 +1,38 @@
+<h2 class="text-lg font-bold text-gray-800 mb-1">{{{title}}}</h2>
+{{#if description}}<p class="text-xs text-gray-600 mb-2">{{{description}}}</p>{{/if}}
+<div class="grid grid-cols-2 gap-3 mb-2">
+  <!-- 左 -->
+  <div class="bg-white rounded-lg p-3 border border-gray-300">
+    <div class="flex items-center gap-2 mb-2 pb-1 border-b border-gray-200">
+      <i class="fa-solid fa-{{left.icon}} text-blue-600 text-base"></i>
+      <span class="text-xs font-bold text-gray-800">{{{left.label}}}</span>
+    </div>
+    <ul class="space-y-0.5 list-disc list-inside">{{#each left.challenges}}
+      <li class="text-2xs text-gray-700">{{{this}}}</li>{{/each}}
+    </ul>
+  </div>
+  <!-- 右 -->
+  <div class="bg-white rounded-lg p-3 border border-gray-300">
+    <div class="flex items-center gap-2 mb-2 pb-1 border-b border-gray-200">
+      <i class="fa-solid fa-{{right.icon}} text-blue-600 text-base"></i>
+      <span class="text-xs font-bold text-gray-800">{{{right.label}}}</span>
+    </div>
+    <ul class="space-y-0.5 list-disc list-inside">{{#each right.challenges}}
+      <li class="text-2xs text-gray-700">{{{this}}}</li>{{/each}}
+    </ul>
+  </div>
+</div>
+<!-- 矢印 -->
+<div class="flex justify-center mb-1">
+  <i class="fa-solid fa-arrow-down text-gray-400 text-lg"></i>
+</div>
+<!-- 結論 -->
+<div class="bg-gray-50 rounded-lg p-3 border border-green-300">
+  <div class="flex items-center gap-2 mb-1">
+    <i class="fa-solid fa-{{conclusion.icon}} text-green-600 text-base"></i>
+    <span class="text-xs font-bold text-gray-800">{{{conclusion.label}}}</span>
+  </div>
+  <ul class="grid grid-cols-3 gap-2 list-disc list-inside">{{#each conclusion.points}}
+    <li class="text-2xs text-gray-700">{{{this}}}</li>{{/each}}
+  </ul>
+</div>

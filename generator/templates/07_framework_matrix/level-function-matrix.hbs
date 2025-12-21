@@ -1,0 +1,23 @@
+<div class="flex flex-col gap-3">
+  <div>
+    <h2 class="text-2xl font-bold text-gray-800">{{{title}}}</h2>
+    {{#if description}}<p class="text-sm text-gray-600">{{{description}}}</p>{{/if}}
+  </div>
+  <!-- ヘッダー行：空セル + 職能 -->
+  <div class="grid grid-cols-4 gap-2">
+    <div></div>{{#each functions}}
+    <div class="flex items-center justify-center gap-2">
+      <div class="w-8 h-8 rounded-full bg-{{#if iconColor}}{{iconColor}}{{else}}blue{{/if}}-100 border-2 border-{{#if iconColor}}{{iconColor}}{{else}}blue{{/if}}-300 flex items-center justify-center">
+        <i class="fa-solid fa-{{icon}} text-sm text-{{#if iconColor}}{{iconColor}}{{else}}blue{{/if}}-600"></i>
+      </div>
+      <span class="text-xs font-bold text-gray-800">{{title}}</span>
+    </div>{{/each}}
+  </div>{{#each levels}}
+  <!-- 行: {{label}} -->
+  <div class="grid grid-cols-4 gap-2">
+    <div class="bg-{{#if color}}{{color}}{{else}}gray{{/if}}-{{#if bgShade}}{{bgShade}}{{else}}100{{/if}} border-l-4 border-{{#if color}}{{color}}{{else}}gray{{/if}}-{{#if borderShade}}{{borderShade}}{{else}}400{{/if}} p-2 rounded-r flex items-center">
+      <span class="text-xs font-bold text-{{#if color}}{{color}}{{else}}gray{{/if}}-700">{{label}}</span>
+    </div>{{#each cells}}
+    <div class="bg-white border border-gray-200 p-2 rounded text-2xs text-gray-700">{{{this}}}</div>{{/each}}
+  </div>{{/each}}
+</div>

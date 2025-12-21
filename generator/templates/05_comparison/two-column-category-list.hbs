@@ -1,0 +1,40 @@
+<!-- 2カラムカテゴリリスト -->
+<div class="h-full">
+  <h2 class="{{#if titleSize}}{{{titleSize}}}{{else}}text-2xl{{/if}} font-bold text-gray-800 mb-4">{{{title}}}</h2>
+  <div class="flex gap-6">
+    <!-- 左側カテゴリ -->
+    <div class="flex-1">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="font-bold text-base text-{{#if leftCategory.color}}{{{leftCategory.color}}}-700{{else}}gray-800{{/if}}">{{{leftCategory.name}}}</span>
+      </div>
+      {{#each leftCategory.sections}}<div class="{{#unless @last}}mb-3{{/unless}}">
+        <p class="text-xs font-bold text-gray-800 border-b-2 border-{{#if ../leftCategory.color}}{{{../leftCategory.color}}}{{else}}blue{{/if}}-500 pb-1 mb-2 inline-block">{{{title}}}</p>
+        <ul class="text-3xs text-gray-700 space-y-1">
+          {{#each items}}<li class="flex items-start gap-2">
+            <span class="text-{{#if ../../leftCategory.color}}{{{../../leftCategory.color}}}{{else}}blue{{/if}}-500">●</span>
+            <span>{{{this}}}</span>
+          </li>{{/each}}
+        </ul>
+      </div>{{/each}}
+    </div>
+    <!-- 中央の区切り -->
+    {{#if dividerSymbol}}<div class="flex flex-col justify-center">
+      <span class="text-2xl text-gray-300 font-bold">{{{dividerSymbol}}}</span>
+    </div>{{/if}}
+    <!-- 右側カテゴリ -->
+    <div class="flex-1">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="font-bold text-base text-{{#if rightCategory.color}}{{{rightCategory.color}}}-700{{else}}gray-800{{/if}}">{{{rightCategory.name}}}</span>
+      </div>
+      {{#each rightCategory.sections}}<div class="{{#unless @last}}mb-2{{/unless}}">
+        <p class="text-xs font-bold text-gray-800 border-b-2 border-{{#if ../rightCategory.color}}{{{../rightCategory.color}}}{{else}}green{{/if}}-500 pb-1 mb-1 inline-block">{{{title}}}</p>
+        <ul class="text-3xs text-gray-700 space-y-0">
+          {{#each items}}<li class="flex items-start gap-2">
+            <span class="text-{{#if ../../rightCategory.color}}{{{../../rightCategory.color}}}{{else}}green{{/if}}-500">●</span>
+            <span>{{{this}}}</span>
+          </li>{{/each}}
+        </ul>
+      </div>{{/each}}
+    </div>
+  </div>
+</div>

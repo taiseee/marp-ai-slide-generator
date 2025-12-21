@@ -1,0 +1,28 @@
+<!-- ビフォーアフター比較（タイトル付き） -->
+<div class="h-full flex flex-col bg-white">
+  <div class="text-center py-4">
+    <h2 class="text-2xl font-bold text-gray-800">{{{title}}}</h2>
+  </div>
+  <div class="flex-1 flex">
+    <!-- Before側 -->
+    <div class="w-1/2 relative">
+      <div class="absolute inset-0 bg-gradient-to-b from-gray-100 to-gray-200"></div>
+      <div class="absolute inset-0 flex flex-col items-center justify-center text-gray-800">
+        <p class="text-8xl font-bold">{{{beforeValue}}}<span class="text-4xl">{{{beforeUnit}}}</span></p>
+      </div>
+    </div>
+    <!-- Arrow -->
+    <div class="absolute left-1/2 top-1/2 transform -translate-x-1/2 z-10">
+      <div class="bg-blue-500 w-16 h-16 rounded-full flex items-center justify-center">
+        <i class="fa-solid fa-arrow-right text-white text-3xl"></i>
+      </div>
+    </div>
+    <!-- After側 -->
+    <div class="w-1/2 relative">
+      <div class="absolute inset-0 bg-gradient-to-b from-blue-50 to-blue-100"></div>
+      <div class="absolute inset-0 flex flex-col items-center justify-center">
+        <p class="text-8xl font-bold text-blue-600">{{{afterValue}}}<span class="text-4xl">{{{afterUnit}}}</span></p>
+      </div>
+    </div>
+  </div>
+</div>

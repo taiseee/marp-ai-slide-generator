@@ -1,0 +1,27 @@
+<!-- 縦型タイムライン＋2×2画像ギャラリー -->
+<div class="h-full p-6">
+  <div class="flex gap-8">
+    <!-- 左側: タイムライン -->
+    <div class="w-1/3">
+      <h2 class="text-lg font-bold text-gray-800 mb-4">{{{title}}}</h2>
+      <div class="space-y-4">{{#each events}}
+        <div class="flex gap-3">
+          <div class="flex flex-col items-center">
+            <div class="w-{{#if highlight}}4{{else}}3{{/if}} h-{{#if highlight}}4{{else}}3{{/if}} bg-{{#if highlight}}blue-500{{else}}gray-400{{/if}} rounded-full"></div>
+            {{#unless @last}}<div class="w-0.5 h-12 bg-gray-300"></div>{{/unless}}
+          </div>
+          <div>
+            <p class="text-sm font-bold text-{{#if highlight}}blue-500{{else}}gray-800{{/if}}">{{{year}}}</p>
+            <p class="text-xs text-{{#if highlight}}blue-600{{else}}gray-600{{/if}}">{{{description}}}</p>
+          </div>
+        </div>{{/each}}
+      </div>
+    </div>
+    <!-- 右側: 画像ギャラリー -->
+    <div class="w-2/3 grid grid-cols-2 gap-3">{{#each gallery}}
+      {{#if highlight}}<div class="bg-blue-50 border-2 border-blue-500 rounded-lg flex items-center justify-center">{{else}}<div class="bg-gray-100 rounded-lg flex items-center justify-center">{{/if}}
+        {{#if image}}<img src="{{{image}}}" alt="" class="max-h-full object-contain">{{else}}<span class="text-{{#if highlight}}blue-400{{else}}gray-400{{/if}}">{{{placeholder}}}</span>{{/if}}
+      </div>{{/each}}
+    </div>
+  </div>
+</div>

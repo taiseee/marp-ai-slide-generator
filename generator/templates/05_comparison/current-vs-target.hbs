@@ -1,0 +1,28 @@
+<!-- 現状と目指したい姿の比較 -->
+<h2 class="text-xl font-bold text-gray-800 mb-1">{{{title}}}</h2>
+{{#if description}}<p class="text-2xs text-gray-600 mb-2">{{{description}}}</p>{{/if}}
+<div class="flex items-center gap-3">
+  <div class="bg-white p-3 rounded-lg border border-gray-300 flex-1">
+    <div class="flex items-center gap-2 mb-2">
+      <div class="w-6 h-6 bg-gray-100 rounded-full flex items-center justify-center">
+        <i class="fa-solid fa-exclamation text-gray-500 text-xs"></i>
+      </div>
+      <h3 class="text-sm font-bold text-gray-800">{{{current.title}}}</h3>
+    </div>
+    <ul class="text-2xs space-y-1 text-gray-700 list-disc pl-4">{{#each current.items}}
+      <li>{{{this}}}</li>{{/each}}
+    </ul>
+  </div>
+  <div class="text-xl text-gray-400"><i class="fa-solid fa-arrow-right"></i></div>
+  <div class="bg-white p-3 rounded-lg border-2 border-gray-800 flex-1">
+    <div class="flex items-center gap-2 mb-2">
+      <div class="w-6 h-6 bg-gray-800 rounded-full flex items-center justify-center">
+        <i class="fa-solid fa-flag text-white text-2xs"></i>
+      </div>
+      <h3 class="text-sm font-bold text-gray-800">{{{target.title}}}</h3>
+    </div>
+    <ul class="text-2xs space-y-1 text-gray-700 list-disc pl-4">{{#each target.items}}
+      <li>{{{this}}}</li>{{/each}}
+    </ul>
+  </div>
+</div>

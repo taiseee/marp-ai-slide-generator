@@ -1,0 +1,21 @@
+<!-- 画像グリッドレイアウト -->
+<div class="h-full flex flex-col">
+  <!-- ヘッダー部分 -->
+  <div class="mb-4">
+    <h2 class="text-2xl font-bold text-gray-800">{{{title}}}</h2>
+    {{#if subtitle}}<p class="text-sm text-gray-600 mt-2">{{{subtitle}}}</p>{{/if}}
+  </div>
+  <!-- 画像グリッド -->
+  <div class="flex-1 grid grid-cols-{{{columns}}} gap-{{{gap}}} content-center">{{#each images}}
+    <div class="flex items-center justify-center p-2 bg-white rounded {{#if ../showBorder}}border border-gray-100 shadow-sm{{/if}} h-16">
+      {{#if src}}
+      <img src="{{{src}}}" alt="{{{alt}}}" class="max-h-12 max-w-full object-contain">
+      {{else}}
+      <span class="text-sm font-medium text-gray-700 text-center">{{{alt}}}</span>
+      {{/if}}
+    </div>{{/each}}
+  </div>
+  {{#if footerText}}
+  <div class="mt-4 text-right text-xs text-gray-400">{{{footerText}}}</div>
+  {{/if}}
+</div>

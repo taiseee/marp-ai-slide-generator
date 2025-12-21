@@ -1,0 +1,22 @@
+<!-- layered-stack-explainer: レイヤー積層スタックの説明 -->
+<div class="h-screen">
+  <div class="mb-4">
+    <h1 class="text-2xl font-bold text-gray-900">{{{title}}}</h1>
+    {{#if lead}}<p class="text-base text-gray-700 mt-1">{{{lead}}}</p>{{/if}}
+  </div>
+  <div class="flex flex-col gap-1 mt-2">
+{{#each layers}}
+    <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 rounded-md px-2 py-1.5 w-52 {{{boxClass}}}">
+        <div class="w-6 h-6 rounded-md flex items-center justify-center {{{iconBoxClass}}}">
+          <i class="{{{icon}}} text-xs {{{iconClass}}}"></i>
+        </div>
+        <div class="text-xs font-bold whitespace-nowrap {{{labelClass}}}">{{{title}}}</div>
+      </div>
+      <div class="h-px w-8 {{{lineClass}}}"></div>
+      <div class="flex-1 text-2xs text-gray-700 leading-snug">{{{description}}}</div>
+    </div>
+{{/each}}
+  </div>
+  {{#if note}}<p class="text-2xs text-gray-700 mt-2">{{{note}}}</p>{{/if}}
+</div>

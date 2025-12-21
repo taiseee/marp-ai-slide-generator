@@ -1,0 +1,27 @@
+<!-- 3列統計情報（数値+リスト+数値） -->
+<div class="h-full p-6">
+  <div class="flex gap-4 h-3/4">
+    <!-- 列1: 数値 -->
+    <div class="flex-1 bg-gray-100 rounded-xl p-6 flex flex-col justify-center">
+      <p class="text-sm text-gray-600 text-center mb-2">{{{column1.label}}}</p>
+      <p class="text-6xl font-bold text-blue-500 text-center">{{{column1.value}}}<span class="text-2xl">{{{column1.unit}}}</span></p>
+    </div>
+    <!-- 列2: リスト -->
+    <div class="flex-1 bg-gray-100 rounded-xl p-6 flex flex-col justify-center">
+      <p class="text-sm text-gray-600 text-center mb-4">{{{column2.label}}}</p>
+      <div class="space-y-2 text-center">{{#each column2.items}}
+        <p class="text-2xl font-bold text-blue-500">{{{this}}}</p>{{/each}}
+      </div>
+    </div>
+    <!-- 列3: 数値範囲 -->
+    <div class="flex-1 bg-gray-100 rounded-xl p-6 flex flex-col justify-center">
+      <p class="text-sm text-gray-600 text-center mb-2">{{{column3.label}}}</p>
+      <p class="text-5xl font-bold text-blue-500 text-center">{{{column3.value}}}<span class="text-2xl">{{{column3.unit}}}</span></p>
+    </div>
+  </div>
+  <!-- ボトムメッセージ -->
+  {{#if bottomMessage}}<div class="flex items-center justify-center mt-6">
+    <i class="fa-solid fa-caret-right text-blue-500 text-2xl mr-2"></i>
+    <p class="text-2xl text-gray-800">{{{bottomMessage}}} <span class="text-blue-500 font-bold">{{{highlightValue}}}</span> {{{bottomMessageSuffix}}}</p>
+  </div>{{/if}}
+</div>

@@ -1,0 +1,14 @@
+<!-- 4列グリッド分析フレームワークスライド -->
+<div class="mb-4">
+  <h2 class="text-xl font-semibold text-gray-900 tracking-tight">{{{title}}}</h2>{{#if description}}
+  <p class="text-2xs text-gray-500 mt-1 font-light">{{{description}}}</p>{{/if}}
+</div>
+<div class="grid grid-cols-4 gap-3">{{#each columns}}
+  <div class="bg-gray-50 rounded-2xl p-4 flex flex-col">
+    <div class="flex items-center gap-2 mb-3">
+      <i class="fa-solid fa-{{icon}} fa-lg text-gray-700"></i>
+      <span class="text-2xs font-semibold text-gray-900">{{{header}}}</span>
+    </div>
+    <p class="text-3xs text-gray-700 leading-relaxed">{{{content}}}</p>
+  </div>{{/each}}
+</div>

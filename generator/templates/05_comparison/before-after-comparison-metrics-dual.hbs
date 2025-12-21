@@ -1,0 +1,39 @@
+<!-- 企業比較メトリクス（2社の数値比較） -->
+<div class="h-full p-6">
+  <div class="flex h-full gap-6">
+    <!-- 左側 -->
+    <div class="w-1/2 bg-gray-100 rounded-xl p-6 flex flex-col justify-center">
+      {{#if left.image}}<div class="h-32 mb-4 flex items-center justify-center">
+        <img src="{{{left.image}}}" alt="{{{left.name}}}" class="max-h-full">
+      </div>{{else}}<div class="h-32 bg-gray-300 rounded-lg mb-4 flex items-center justify-center">
+        <span class="text-gray-500">企業ロゴ / 画像</span>
+      </div>{{/if}}
+      <div class="text-center">
+        <p class="text-sm text-gray-600 mb-1">{{{left.metric1Label}}}</p>
+        <p class="text-4xl font-bold text-gray-800">{{{left.metric1Value}}}<span class="text-xl text-blue-500">{{{left.metric1Unit}}}</span></p>
+        <div class="mt-3 pt-3 border-t border-gray-300">
+          <p class="text-sm text-gray-600">{{{left.metric2Label}}}</p>
+          <p class="text-2xl font-bold text-blue-500">{{{left.metric2Value}}}<span class="text-base">{{{left.metric2Unit}}}</span></p>
+        </div>
+        {{#if left.note}}<p class="text-xs text-gray-400 mt-2">{{{left.note}}}</p>{{/if}}
+      </div>
+    </div>
+    <!-- 右側 -->
+    <div class="w-1/2 bg-gray-100 rounded-xl p-6 flex flex-col justify-center">
+      {{#if right.image}}<div class="h-32 mb-4 flex items-center justify-center">
+        <img src="{{{right.image}}}" alt="{{{right.name}}}" class="max-h-full">
+      </div>{{else}}<div class="h-32 bg-gray-300 rounded-lg mb-4 flex items-center justify-center">
+        <span class="text-gray-500">企業ロゴ / 画像</span>
+      </div>{{/if}}
+      <div class="text-center">
+        <p class="text-sm text-gray-600 mb-1">{{{right.metric1Label}}}</p>
+        <p class="text-4xl font-bold text-gray-800">{{{right.metric1Value}}}<span class="text-xl text-blue-500">{{{right.metric1Unit}}}</span></p>
+        <div class="mt-3 pt-3 border-t border-gray-300">
+          <p class="text-sm text-gray-600">{{{right.metric2Label}}}</p>
+          <p class="text-2xl font-bold text-blue-500">{{{right.metric2Value}}}<span class="text-base">{{{right.metric2Unit}}}</span></p>
+        </div>
+        {{#if right.note}}<p class="text-xs text-gray-400 mt-2">{{{right.note}}}</p>{{/if}}
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,48 @@
+<!-- 詳細分析・結果説明スライド（2コラムレイアウト） -->
+<div class="h-screen">
+  <div class="mb-1">
+    <h2 class="text-2xl font-bold text-gray-800">{{{title}}}</h2>
+  </div>
+  {{#if description}}<div class="mb-3">
+    <p class="text-sm text-gray-700 leading-relaxed">{{{description}}}</p>
+  </div>{{/if}}
+  <div class="grid grid-cols-2 gap-6">
+    <!-- 主要発見1 -->
+    <div class="bg-white rounded-lg">
+      <div class="flex items-center gap-2 text-xs font-medium text-green-700 mb-3">
+        <i class="fa-solid fa-magnifying-glass-chart text-green-600"></i>
+        <span>{{{left.title}}}</span>
+      </div>
+      <p class="text-2xs text-gray-700 mb-3 leading-relaxed">{{{left.description}}}</p>
+      {{#if left.data}}<div class="bg-green-50 p-3 rounded">
+        <div class="flex items-center gap-2 text-2xs font-medium text-green-700 mb-2">
+          <i class="fa-solid fa-chart-simple text-green-600"></i>
+          <span>{{{left.data.title}}}</span>
+        </div>
+        <div class="grid grid-cols-3 gap-1 text-2xs">{{#each left.data.items}}
+          <div class="text-center bg-white p-1 rounded border">
+            <div class="text-2xs text-gray-600">{{{label}}}</div>
+            <div class="font-bold">{{{value}}}</div>
+          </div>{{/each}}
+        </div>
+      </div>{{/if}}
+    </div>
+    <!-- 主要発見2 -->
+    <div class="bg-white rounded-lg">
+      <div class="flex items-center gap-2 text-xs font-medium text-green-700 mb-3">
+        <i class="fa-solid fa-lightbulb text-green-600"></i>
+        <span>{{{right.title}}}</span>
+      </div>
+      <p class="text-2xs text-gray-700 mb-3 leading-relaxed">{{{right.description}}}</p>
+      {{#if right.factors}}<div class="bg-green-50 p-3 rounded">
+        <div class="flex items-center gap-2 text-2xs font-medium text-green-700 mb-2">
+          <i class="fa-solid fa-circle-nodes text-green-600"></i>
+          <span>{{{right.factors.title}}}</span>
+        </div>
+        <ul class="text-2xs space-y-1">{{#each right.factors.items}}
+          <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green-600 mt-0.5"></i><span>{{{this}}}</span></li>{{/each}}
+        </ul>
+      </div>{{/if}}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+<!-- 画像のみを大きく表示するスライド（オプションで中央テキスト対応） -->
+<div class="h-full">
+  <!-- 背景画像 -->
+  <img src="{{{src}}}" alt="{{{alt}}}" class="absolute inset-0 w-full h-full object-cover">
+  {{#if centerText}}
+  <!-- 中央テキストオーバーレイ -->
+  <div class="absolute inset-0 flex items-center justify-center">
+    <p class="text-white text-4xl font-bold text-center px-8 drop-shadow-lg">
+      {{{centerText}}}
+    </p>
+  </div>
+  {{/if}}
+</div>

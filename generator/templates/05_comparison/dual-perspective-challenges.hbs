@@ -1,0 +1,70 @@
+<!-- _class: no-header -->
+
+<div class="h-full flex flex-col">
+  <!-- Title -->
+  <h2 class="text-xl font-bold text-gray-800">{{{title}}}</h2>
+  <!-- Main Content -->
+  <div class="flex-1 flex items-center justify-center">
+    <div class="grid grid-cols-3 gap-4 w-full max-w-5xl">
+      <!-- Left Persona -->
+      <div class="flex flex-col items-center">
+        <!-- Icon/Image -->
+        <div class="mb-2">
+          {{#if leftPersona.icon}}
+          <i class="{{{leftPersona.icon}}} fa-2x text-gray-600"></i>
+          {{else}}
+          <i class="fa-solid fa-users fa-2x text-gray-600"></i>
+          {{/if}}
+        </div>
+        <!-- Persona Label -->
+        <div class="bg-{{{leftPersona.color}}}-600 text-white px-4 py-1 rounded-full text-sm font-bold mb-2">
+          {{{leftPersona.label}}}
+        </div>
+        <!-- Challenge Cards -->
+        <div class="w-full space-y-2">
+          {{#each challenges}}
+          <div class="bg-gray-100 rounded-lg p-3 text-center">
+            <p class="text-xs text-gray-700">{{{this.left}}}</p>
+          </div>
+          {{/each}}
+        </div>
+      </div>
+      <!-- Center Categories -->
+      <div class="flex flex-col items-center justify-center">
+        <div class="bg-white border-2 border-gray-300 rounded-lg px-4 py-1 my-4">
+          <span class="text-sm font-bold text-gray-700">{{{centerLabel}}}</span>
+        </div>
+        <div class="flex flex-col justify-between h-full py-10">
+          {{#each challenges}}
+          <div class="text-center">
+            <span class="text-base font-bold text-{{{../categoryColor}}}-600">{{{this.category}}}</span>
+          </div>
+          {{/each}}
+        </div>
+      </div>
+      <!-- Right Persona -->
+      <div class="flex flex-col items-center">
+        <!-- Icon/Image -->
+        <div class="mb-2">
+          {{#if rightPersona.icon}}
+          <i class="{{{rightPersona.icon}}} fa-2x text-gray-600"></i>
+          {{else}}
+          <i class="fa-solid fa-user-tie fa-2x text-gray-600"></i>
+          {{/if}}
+        </div>
+        <!-- Persona Label -->
+        <div class="bg-{{{rightPersona.color}}}-600 text-white px-4 py-1 rounded-full text-sm font-bold mb-2">
+          {{{rightPersona.label}}}
+        </div>
+        <!-- Challenge Cards -->
+        <div class="w-full space-y-2">
+          {{#each challenges}}
+          <div class="bg-gray-100 rounded-lg p-3 text-center">
+            <p class="text-xs text-gray-700">{{{this.right}}}</p>
+          </div>
+          {{/each}}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

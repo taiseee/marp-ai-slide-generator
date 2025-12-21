@@ -1,0 +1,26 @@
+<!-- カテゴリ別画像グリッド -->
+<!--
+  rows: 行の配列。各行にcategoriesを含める
+  rows[].columns: その行のグリッド列数 (default: 3)
+  imageColumns: 1行あたりの画像数 (default: 3)
+-->
+<div>
+  <h2 class="text-2xl font-bold text-gray-800">{{{title}}}</h2>
+  {{#if subtitle}}<p class="text-sm text-gray-600 mt-1">{{{subtitle}}}</p>{{/if}}
+</div>
+<div class="flex flex-col gap-3 mt-4">{{#each rows}}
+  <div class="grid grid-cols-{{#if columns}}{{{columns}}}{{else}}3{{/if}} gap-3">{{#each categories}}
+    <div>
+      <p class="text-2xs font-semibold text-gray-500 mb-1">{{{name}}}</p>
+      <div class="grid grid-cols-{{#if ../../imageColumns}}{{{../../imageColumns}}}{{else}}3{{/if}} gap-1">{{#each images}}
+        <div class="flex items-center justify-center p-1 bg-white rounded border border-gray-100 shadow-sm h-8">
+          {{#if src}}
+          <img src="{{{src}}}" alt="{{{alt}}}" class="max-h-5 max-w-full object-contain">
+          {{else}}
+          <span class="text-3xs font-medium text-gray-600 text-center leading-tight">{{{alt}}}</span>
+          {{/if}}
+        </div>{{/each}}
+      </div>
+    </div>{{/each}}
+  </div>{{/each}}
+</div>

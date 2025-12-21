@@ -1,0 +1,22 @@
+<div class="flex flex-col gap-3">
+  <div>
+    <h2 class="text-2xl font-bold text-gray-800">{{{title}}}</h2>
+    {{#if description}}<p class="text-sm text-gray-600">{{{description}}}</p>{{/if}}
+  </div>
+  <div class="grid grid-cols-3 gap-4">{{#each columns}}
+    <div class="flex flex-col">
+      <div class="flex items-center gap-2 mb-2">
+        <div class="w-10 h-10 rounded-full bg-{{#if iconColor}}{{iconColor}}{{else}}blue{{/if}}-100 border-2 border-{{#if iconColor}}{{iconColor}}{{else}}blue{{/if}}-300 flex items-center justify-center">
+          <i class="fa-solid fa-{{icon}} text-lg text-{{#if iconColor}}{{iconColor}}{{else}}blue{{/if}}-600"></i>
+        </div>
+        <div class="text-sm font-bold text-gray-800">{{title}}</div>
+      </div>
+      <div class="flex flex-col gap-2">{{#each levels}}
+        <div class="bg-{{#if color}}{{color}}{{else}}gray{{/if}}-50 border-l-4 border-{{#if color}}{{color}}{{else}}gray{{/if}}-{{#if borderShade}}{{borderShade}}{{else}}300{{/if}} p-2 rounded-r">
+          <div class="text-2xs font-bold text-{{#if color}}{{color}}{{else}}gray{{/if}}-700 mb-1">{{label}}</div>{{#each items}}
+          <div class="text-3xs text-gray-700">• {{{this}}}</div>{{/each}}
+        </div>{{/each}}
+      </div>
+    </div>{{/each}}
+  </div>
+</div>

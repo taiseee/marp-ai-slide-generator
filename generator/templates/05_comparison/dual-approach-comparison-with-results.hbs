@@ -1,0 +1,67 @@
+<!-- 2カラム比較・メカニズム解説スライド -->
+<div>
+  <div>
+    <h2 class="text-2xl font-bold text-gray-800">{{{title}}}</h2>
+  </div>
+  {{#if description~}}
+  <div>
+    <p class="text-sm text-gray-600 leading-relaxed">{{{description}}}</p>
+  </div>
+  {{~/if}}
+  <div class="grid grid-cols-2 gap-6">
+    <!-- 左カラム -->
+    <div class="bg-white rounded-lg">
+      <div class="flex items-center gap-2 text-2xs font-medium text-gray-500 mb-4">
+        <i class="fa-solid fa-rocket text-blue-600"></i>
+        <span>{{{left.title}}}</span>
+      </div>
+      <p class="text-3xs text-gray-700 mb-4 leading-relaxed">{{{left.description}}}</p>
+      {{#if left.results~}}
+      <div class="bg-blue-50 p-3 rounded">
+        <div class="flex items-center gap-2 text-3xs font-medium text-blue-700 mb-2">
+          <i class="fa-solid fa-chart-line text-blue-600"></i>
+          <span>{{{left.results.title}}}</span>
+        </div>
+        <div class="grid grid-cols-3 gap-1 text-3xs">
+          {{~#each left.results.items}}
+          <div class="text-center bg-white p-1 rounded border">
+            <div class="text-3xs text-gray-600">{{{label}}}</div>
+            <div class="font-bold">{{{value}}}</div>
+          </div>
+          {{~/each~}}
+        </div>
+        {{~#if left.results.summary}}
+        <div class="text-3xs text-center text-gray-600 mt-2">{{{left.results.summary}}}</div>
+        {{~/if}}
+      </div>
+      {{~/if}}
+    </div>
+    <!-- 右カラム -->
+    <div class="bg-white rounded-lg">
+      <div class="flex items-center gap-2 text-2xs font-medium text-gray-500 mb-4">
+        <i class="fa-solid fa-shield-halved text-green-600"></i>
+        <span>{{{right.title}}}</span>
+      </div>
+      <p class="text-3xs text-gray-700 mb-4 leading-relaxed">{{{right.description}}}</p>
+      {{#if right.results~}}
+      <div class="bg-blue-50 p-3 rounded">
+        <div class="flex items-center gap-2 text-3xs font-medium text-blue-700 mb-2">
+          <i class="fa-solid fa-triangle-exclamation text-blue-600"></i>
+          <span>{{{right.results.title}}}</span>
+        </div>
+        <div class="grid grid-cols-3 gap-1 text-3xs">
+          {{~#each right.results.items}}
+          <div class="text-center bg-white p-1 rounded border">
+            <div class="text-3xs text-gray-600">{{{label}}}</div>
+            <div class="font-bold">{{{value}}}</div>
+          </div>
+          {{~/each~}}
+        </div>
+        {{~#if right.results.summary}}
+        <div class="text-3xs text-center text-gray-600 mt-2">{{{right.results.summary}}}</div>
+        {{~/if}}
+      </div>
+      {{~/if}}
+    </div>
+  </div>
+</div>

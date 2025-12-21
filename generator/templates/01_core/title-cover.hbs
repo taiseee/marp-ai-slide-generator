@@ -1,0 +1,20 @@
+<!-- _class: title -->
+<!-- タイトルスライド -->
+<div class="flex flex-col gap-4">
+  <div class="flex flex-col gap-1">
+{{#if subtitle}}    <div class="text-base text-gray-600">{{{subtitle}}}</div>
+{{/if}}{{#if mainTitle}}    <div class="text-3xl font-bold">{{{mainTitle}}}</div>
+{{else}}    <div class="text-3xl font-bold">{{{mainTitle_line_1}}}</div>
+{{#if mainTitle_line_2}}    <div class="text-3xl font-bold">{{{mainTitle_line_2}}}</div>
+{{/if}}{{/if}}{{#if description}}    <div class="text-2xl text-gray-700">{{{description}}}</div>
+{{/if}}  </div>
+  <div class="flex flex-col gap-1">
+    <div class="text-base">{{{company}}}</div>
+    <div class="text-xs">{{{presenter}}}</div>
+  </div>
+{{#if logo}}  <div class="flex items-center gap-2">
+    <img src="{{{logo.src}}}" alt="{{{logo.alt}}}" class="{{#if logo.width}}{{{logo.width}}}{{else}}w-10{{/if}} {{#if logo.height}}{{{logo.height}}}{{else}}h-5{{/if}}">
+{{#if serviceName}}    <div class="text-base">{{{serviceName}}}</div>
+{{/if}}  </div>
+{{/if}}  <div class="text-xs">{{{date}}}</div>
+</div>

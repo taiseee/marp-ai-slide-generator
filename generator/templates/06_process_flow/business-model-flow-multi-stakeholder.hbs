@@ -1,0 +1,53 @@
+<!-- 詳細なビジネスフロー（複数ステークホルダー） -->
+<div class="h-full p-6">
+  <h2 class="text-xl font-bold text-gray-800 text-center mb-4">{{{title}}}</h2>
+  <div class="flex items-center justify-center gap-4">
+    <!-- 自社 -->
+    <div class="bg-blue-50 border-2 border-blue-500 rounded-xl p-4 text-center w-40">
+      <i class="fa-solid fa-{{{company.icon}}} text-4xl text-blue-500 mb-2"></i>
+      <p class="text-sm font-bold text-gray-800">{{{company.name}}}</p>
+      <p class="text-xs text-gray-600">{{{company.role}}}</p>
+    </div>
+    <!-- フロー1 -->
+    <div class="flex flex-col items-center">
+      <div class="flex items-center gap-1">
+        <span class="text-xs text-gray-500">{{{flow1.toLabel}}}</span>
+        <i class="fa-solid fa-arrow-right text-blue-500"></i>
+      </div>
+      <div class="flex items-center gap-1 mt-1">
+        <i class="fa-solid fa-arrow-left text-green-500"></i>
+        <span class="text-xs text-gray-500">{{{flow1.fromLabel}}}</span>
+      </div>
+    </div>
+    <!-- パートナー -->
+    <div class="bg-gray-50 border border-gray-300 rounded-xl p-4 text-center w-40">
+      <i class="fa-solid fa-{{{partner.icon}}} text-4xl text-gray-500 mb-2"></i>
+      <p class="text-sm font-bold text-gray-800">{{{partner.name}}}</p>
+      <p class="text-xs text-gray-600">{{{partner.role}}}</p>
+    </div>
+    <!-- フロー2 -->
+    <div class="flex flex-col items-center">
+      <div class="flex items-center gap-1">
+        <span class="text-xs text-gray-500">{{{flow2.toLabel}}}</span>
+        <i class="fa-solid fa-arrow-right text-blue-500"></i>
+      </div>
+      <div class="flex items-center gap-1 mt-1">
+        <i class="fa-solid fa-arrow-left text-green-500"></i>
+        <span class="text-xs text-gray-500">{{{flow2.fromLabel}}}</span>
+      </div>
+    </div>
+    <!-- エンドユーザー -->
+    <div class="bg-green-50 border-2 border-green-500 rounded-xl p-4 text-center w-40">
+      <i class="fa-solid fa-{{{endUser.icon}}} text-4xl text-green-500 mb-2"></i>
+      <p class="text-sm font-bold text-gray-800">{{{endUser.name}}}</p>
+      <p class="text-xs text-gray-600">{{{endUser.role}}}</p>
+    </div>
+  </div>
+  <!-- 補足情報 -->
+  {{#if note}}<div class="mt-6 bg-gray-50 rounded-lg p-4">
+    <p class="text-sm text-gray-700 text-center">
+      <i class="fa-solid fa-lightbulb text-yellow-500 mr-2"></i>
+      {{{note}}}
+    </p>
+  </div>{{/if}}
+</div>

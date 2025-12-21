@@ -1,0 +1,6 @@
+<!-- 1人賛否：結論スライド -->
+<div class="h-full flex flex-col justify-center items-center {{#if color}}bg-{{color}}-50{{else}}bg-green-50{{/if}} px-12">
+{{#if label}}<span class="text-sm font-bold {{#if color}}text-{{color}}-600 bg-{{color}}-100{{else}}text-green-600 bg-green-100{{/if}} px-3 py-1 rounded-full mb-4">{{{label}}}</span>{{/if}}
+<h2 class="text-2xl font-bold {{#if color}}text-{{color}}-800{{else}}text-green-800{{/if}} text-center mb-4">{{{title}}}</h2>
+{{#if content}}<p class="text-base text-gray-600 text-center">{{{content}}}</p>{{/if}}
+</div>

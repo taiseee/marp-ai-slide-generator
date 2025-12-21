@@ -1,0 +1,18 @@
+{{#if bgClass}}<!-- _class: {{{bgClass}}} -->
+{{/if}}<!-- 製品・サービス紹介スライド（左テキスト・右画像）複数ロゴ対応 -->
+<div class="h-screen grid grid-cols-2">
+  <div class="flex flex-col gap-2">
+    <div class="flex items-center gap-4">{{#each logos}}
+      <img src="{{{src}}}" alt="{{{alt}}}" class="{{#if ../logoClass}}{{{../logoClass}}}{{else}}w-8 h-8{{/if}}">{{/each}}
+    </div>
+    <div class="flex flex-col">{{#each catchphrases}}
+      <p class="text-xl font-bold text-gray-800">{{{this}}}</p>{{/each}}
+    </div>
+    <div class="text-base text-gray-700">
+      <p>{{{description}}}</p>
+    </div>
+  </div>
+  {{#if productImage}}<div class="mt-24">
+    <img src="{{{productImage.src}}}" alt="{{{productImage.alt}}}" class="h-auto">
+  </div>{{/if}}
+</div>

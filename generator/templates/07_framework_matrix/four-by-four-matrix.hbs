@@ -1,0 +1,13 @@
+<!-- 4×4コンポーネントマトリクススライド -->
+<div>
+  <div class="mb-3">
+    <h2 class="text-2xl font-bold text-gray-800">{{{title}}}</h2>
+    {{#if description}}<p class="text-sm text-gray-600 mt-2">{{{description}}}</p>{{/if}}
+  </div>
+  <div class="grid grid-cols-4 gap-1">{{#each cells}}
+    <div class="{{#if (eq (mod @index 8) 0)}}bg-gray-50{{else if (eq (mod @index 8) 1)}}bg-gray-50{{else if (eq (mod @index 8) 2)}}bg-gray-50{{else if (eq (mod @index 8) 3)}}bg-gray-50{{else}}bg-white{{/if}} border border-gray-300 p-3 rounded">
+      <div class="flex items-center gap-1 font-semibold text-gray-800 mb-1 text-2xs"><i class="fa-solid fa-layer-group text-blue-600"></i><span>{{{category}}}</span></div>
+      <div class="text-gray-600 text-3xs">{{{example}}}</div>
+    </div>{{/each}}
+  </div>
+</div>

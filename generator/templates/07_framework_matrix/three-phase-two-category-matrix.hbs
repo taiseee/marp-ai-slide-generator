@@ -1,0 +1,31 @@
+<!-- 3段階プロセス × 2カテゴリマトリックススライド -->
+<div>
+  <h1 class="text-2xl font-bold text-gray-800">{{{title}}}</h1>
+  <!-- プロセスフロー -->
+  <div class="flex items-center justify-end gap-0 mb-4">{{#each processes}}
+    <div class="{{#if (eq @index 0)}}bg-blue-400{{else if (eq @index 1)}}bg-green-500{{else}}bg-yellow-500{{/if}} text-white px-10 py-2 text-sm font-bold flex items-center justify-center" style="clip-path: {{#if @first}}polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%){{else if @last}}polygon(10% 0, 100% 0, 100% 100%, 0 100%, 10% 50%){{else}}polygon(10% 0, 90% 0, 100% 50%, 90% 100%, 10% 100%, 0 50%){{/if}};">
+      {{{name}}}
+    </div>{{/each}}
+  </div>
+  <!-- グリッド: ラベル列 + 3列のコンテンツ -->
+  <div class="grid grid-cols-4 gap-1">
+    <!-- ラベル列: 2行均等（カテゴリ1.5行ずつ） -->
+    <div class="grid grid-rows-2 gap-1">{{#each categories}}
+      <div class="bg-gray-100 p-2 rounded flex flex-col justify-center">
+        <p class="text-xs font-bold text-gray-800 mb-0.5">{{{name}}}</p>
+        <p class="text-{{#if @first}}xs{{else}}2xs{{/if}} text-gray-600">{{{description}}}</p>
+      </div>{{/each}}
+    </div>
+    <!-- コンテンツ列（3行均等） -->{{#each processColumns}}
+    <div class="grid grid-rows-3 gap-1">{{#each rows}}
+      <div class="flex items-center gap-0.5">
+        <span class="text-sm text-gray-600">→</span>
+        <p class="text-xs text-gray-800 leading-tight">{{{content}}}</p>
+      </div>{{/each}}
+    </div>{{/each}}
+  </div>
+  <!-- 下部のメッセージ -->
+  {{#if bottomMessage}}<div class="mt-4 text-center">
+    <p class="text-lg font-bold text-gray-800">{{{bottomMessage}}}</p>
+  </div>{{/if}}
+</div>

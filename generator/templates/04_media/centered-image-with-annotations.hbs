@@ -1,0 +1,33 @@
+<!-- 中央画像＋周囲注釈スライド（線付き） -->
+<div class="h-full flex flex-col gap-2">
+  <h2 class="text-2xl font-bold text-gray-800 mb-2">{{{title}}}</h2>
+  <div class="flex-1 flex items-center relative">
+    <!-- Left Column -->
+    <div class="w-1/4 flex flex-col gap-2">
+      {{#each leftAnnotations}}
+      <div>
+        <p class="text-xs font-bold text-gray-800">{{{this.title}}}</p>
+        <p class="text-2xs text-gray-700">{{{this.description}}}</p>
+      </div>
+      {{/each}}
+    </div>
+    <!-- Center Image -->
+    <div class="w-1/2 flex items-center justify-center">
+      <img src="{{image.src}}" alt="{{image.alt}}" class="object-contain">
+    </div>
+    <!-- Right Column -->
+    <div class="w-1/4 flex flex-col justify-center gap-2">
+      {{#each rightAnnotations}}
+      <div>
+        <p class="text-xs font-bold text-gray-800">{{{this.title}}}</p>
+        <p class="text-2xs text-gray-700">{{{this.description}}}</p>
+      </div>
+      {{/each}}
+    </div>
+    <!-- 棒線（absolute + rotate） -->
+    {{#each lines}}
+    <div class="absolute {{this.position}} {{this.top}} {{this.width}} border-t-2 border-gray-500 transform {{this.rotate}}"></div>
+    {{/each}}
+  </div>
+  {{#if caption}}<p class="text-xs text-gray-600 text-center">{{{caption}}}</p>{{/if}}
+</div>

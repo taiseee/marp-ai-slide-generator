@@ -1,0 +1,28 @@
+{
+  "name": "marp-ai-slide-generator",
+  "version": "1.0.0",
+  "description": "AI-powered slide generator using Marp - Create beautiful presentations from JSON with AI assistance",
+  "main": "generator/md_build.js",
+  "scripts": {
+    "build": "node generator/md_build.js",
+    "build:example": "node generator/md_build.js projects/sample/slides.json"
+  },
+  "keywords": [
+    "marp",
+    "slides",
+    "presentation",
+    "ai",
+    "markdown",
+    "pdf",
+    "pptx"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/itarutomy97/marp-ai-slide-generator.git"
+  },
+  "dependencies": {
+    "handlebars": "^4.7.8"
+  }
+}

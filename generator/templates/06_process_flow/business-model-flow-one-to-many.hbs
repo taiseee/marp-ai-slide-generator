@@ -1,0 +1,35 @@
+<!-- ビジネスモデルフロー（1対多のSaaS型） -->
+<div class="h-full p-6">
+  <div class="flex flex-col text-center mb-6 items-center">
+    <h2 class="text-3xl font-bold text-gray-800">
+      {{#if numberLabel}}<span class="text-blue-500">{{{numberLabel}}}.</span>{{/if}}"{{{title}}}"
+    </h2>
+    <div class="w-32 h-1 bg-blue-500 mx-auto mt-2"></div>
+  </div>
+  <div class="flex items-center justify-center gap-8">
+    <!-- 自社 -->
+    <div class="text-center">
+      <p class="text-blue-500 font-bold mb-2">{{{company.name}}}</p>
+      {{#if company.image}}<img src="{{{company.image}}}" alt="{{{company.name}}}" class="w-48 h-32 object-contain">{{else}}<div class="w-48 h-32 bg-gray-200 rounded-lg flex items-center justify-center">
+        <span class="text-gray-500">製品画像</span>
+      </div>{{/if}}
+    </div>
+    <!-- 矢印と説明 -->
+    <div class="flex flex-col items-center gap-2">
+      <span class="text-sm text-gray-600 mb-1">{{{serviceLabel}}}</span>
+      <div class="flex flex-col gap-1">{{#each customers}}
+        <i class="fa-solid fa-arrow-right text-gray-500 text-lg"></i>{{/each}}
+      </div>
+      <div class="w-10 h-10 border-2 border-gray-400 rounded-full flex items-center justify-center mt-2">
+        <span class="text-gray-600 font-bold">{{{moneySymbol}}}</span>
+      </div>
+    </div>
+    <!-- 顧客群 -->
+    <div class="flex flex-col gap-3">{{#each customers}}
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-{{{icon}}} text-4xl text-gray-600"></i>
+        <span class="text-gray-800 font-bold">{{{name}}}</span>
+      </div>{{/each}}
+    </div>
+  </div>
+</div>

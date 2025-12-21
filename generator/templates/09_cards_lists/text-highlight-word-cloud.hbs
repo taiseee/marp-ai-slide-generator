@@ -1,0 +1,22 @@
+<div class="h-full relative">
+  <!-- 背景画像 -->
+  {{#if backgroundImage}}
+  <img src="{{backgroundImage}}" alt="" class="absolute inset-0 w-full h-full object-cover">
+  {{else}}
+  <div class="absolute inset-0 bg-gray-100 flex items-center justify-center">
+    <span class="text-gray-400 text-lg">背景画像（工場・製造現場など）</span>
+  </div>
+  {{/if}}
+  <!-- ライトオーバーレイ -->
+  <div class="absolute inset-0 bg-white/70"></div>
+  <!-- キーワード配置 -->
+  <div class="relative h-full flex flex-col justify-center px-8 py-4">
+    {{#each rows}}
+    <div class="flex items-baseline {{justify}} mb-{{spacing}}">
+      {{#each keywords}}
+      <span class="text-{{color}} text-{{size}} {{#if bold}}font-bold{{/if}}">{{text}}</span>
+      {{/each}}
+    </div>
+    {{/each}}
+  </div>
+</div>

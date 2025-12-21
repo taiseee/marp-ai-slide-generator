@@ -1,0 +1,19 @@
+<!-- 4択クイズ回答 -->
+<h2 class="text-lg font-bold text-gray-800 mb-1">{{{title}}}</h2>
+{{#if description}}<p class="text-xs text-gray-600 mb-2">{{{description}}}</p>{{/if}}
+<div class="flex flex-col gap-2 mt-2">{{#each options}}
+  <div class="flex items-center gap-2 p-2 {{#if correct}}bg-green-50 border-2 border-green-500{{else}}bg-gray-50 border border-gray-200{{/if}} rounded-lg">
+    <div class="w-7 h-7 {{#if correct}}bg-green-500{{else}}bg-gray-300{{/if}} rounded-full flex items-center justify-center flex-shrink-0">
+      <span class="text-sm font-bold {{#if correct}}text-white{{else}}text-gray-600{{/if}}">{{label}}</span>
+    </div>
+    <div class="flex-1">
+      <p class="text-sm font-medium {{#if correct}}text-green-800{{else}}text-gray-500{{/if}}">{{{text}}}</p>
+    </div>
+    <div class="flex-shrink-0">
+      {{#if correct}}<i class="fa-solid fa-circle-check fa-lg text-green-500"></i>{{else}}<i class="fa-solid fa-circle-xmark fa-lg text-gray-300"></i>{{/if}}
+    </div>
+  </div>{{/each}}
+</div>
+{{#if explanation}}<div class="mt-2 p-2 bg-blue-50 border-l-4 border-blue-500 rounded-r-lg">
+  <p class="text-2xs text-blue-700"><i class="fa-solid fa-lightbulb mr-1 text-blue-600"></i><span class="font-semibold">解説:</span> {{{explanation}}}</p>
+</div>{{/if}}

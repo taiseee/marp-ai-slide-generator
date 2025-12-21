@@ -1,0 +1,27 @@
+<!-- ステップタイムラインスライド（動的ステップ数対応） -->
+<div class="flex flex-col h-full">
+  <h1 class="text-2xl font-bold text-gray-800 mb-2">{{{title}}}</h1>
+  <p class="text-xs text-gray-500 mb-8">{{{description}}}</p>
+  <!-- タイムライン -->
+  <div class="flex-1 flex items-center px-12">
+    <div class="w-full relative">
+      <!-- ライン -->
+      <div class="absolute top-6 left-0 right-0 h-1 bg-gray-200 rounded"></div>
+      <!-- ステップ -->
+      <div class="flex relative gap-4">{{#each steps}}
+        <div class="flex-1 flex flex-col items-center min-w-0">
+          <div class="w-12 h-12 {{#if @first}}bg-blue-500{{else}}bg-gray-400{{/if}} rounded-full flex items-center justify-center shadow-md z-10">
+            <span class="text-white font-bold">{{{add @index 1}}}</span>
+          </div>
+          <div class="mt-4 text-center">
+            <div class="text-sm font-bold text-gray-800">{{{title}}}</div>
+            {{#if subtitle}}<div class="text-xs text-gray-500 mt-1">{{{subtitle}}}</div>{{/if}}
+            {{#if price}}<div class="text-lg font-bold text-gray-900 mt-2">{{{price}}}</div>{{/if}}
+            {{#if subPrice}}<div class="text-3xs text-gray-400">{{{subPrice}}}</div>{{/if}}
+            {{#if note}}<div class="text-3xs text-gray-400 mt-1">{{{note}}}</div>{{/if}}
+          </div>
+        </div>{{/each}}
+      </div>
+    </div>
+  </div>
+</div>

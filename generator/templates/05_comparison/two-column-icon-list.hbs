@@ -1,0 +1,35 @@
+<!-- 2カラム アイコン付きリスト -->
+<div class="h-screen">
+  <div class="mb-2">
+    <h2 class="text-2xl font-bold text-gray-900">{{{title}}}</h2>
+    {{#if description}}<p class="text-base text-gray-700">{{{description}}}</p>{{/if}}
+  </div>
+  <div class="grid grid-cols-2 gap-6">
+    <div class="space-y-2">
+      {{#each leftItems}}
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-full bg-{{#if iconColor}}{{iconColor}}{{else}}blue{{/if}}-50 border border-{{#if iconColor}}{{iconColor}}{{else}}blue{{/if}}-200 flex items-center justify-center">
+          <i class="fa-solid fa-{{icon}} text-{{#if iconColor}}{{iconColor}}{{else}}blue{{/if}}-600"></i>
+        </div>
+        <div>
+          <div class="text-sm font-semibold text-gray-800 leading-snug">{{{title}}}</div>
+          {{#if text}}<div class="text-3xs text-gray-600 leading-snug">{{{text}}}</div>{{/if}}
+        </div>
+      </div>
+      {{/each}}
+    </div>
+    <div class="space-y-2">
+      {{#each rightItems}}
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-full bg-{{#if iconColor}}{{iconColor}}{{else}}green{{/if}}-50 border border-{{#if iconColor}}{{iconColor}}{{else}}green{{/if}}-200 flex items-center justify-center">
+          <i class="fa-solid fa-{{icon}} text-{{#if iconColor}}{{iconColor}}{{else}}green{{/if}}-600"></i>
+        </div>
+        <div>
+          <div class="text-sm font-semibold text-gray-800 leading-snug">{{{title}}}</div>
+          {{#if text}}<div class="text-3xs text-gray-600 leading-snug">{{{text}}}</div>{{/if}}
+        </div>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+</div>

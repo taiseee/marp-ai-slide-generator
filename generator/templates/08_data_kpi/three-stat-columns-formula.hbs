@@ -1,0 +1,43 @@
+<!-- 計算式スタイルの統計表示 -->
+<div class="h-full p-6">
+  {{#if icon}}<div class="flex items-center justify-center gap-4 mb-6">
+    <i class="fa-solid fa-{{{icon}}} text-{{{iconColor}}}-500 text-2xl"></i>
+    <span class="text-gray-600">{{{iconLabel}}}</span>
+  </div>{{/if}}
+  <div class="flex items-center justify-center gap-4">
+    <div class="text-center">
+      <div class="border-b-2 border-blue-500 pb-1 mb-1">
+        <span class="text-sm text-gray-500">{{{result.label}}}</span>
+      </div>
+      <p class="text-5xl font-bold text-gray-800">{{{result.value}}}<span class="text-xl text-blue-500">{{{result.unit}}}</span></p>
+    </div>
+    <span class="text-4xl text-gray-400">=</span>
+    <div class="text-center">
+      <div class="border-b-2 border-blue-500 pb-1 mb-1">
+        <span class="text-sm text-gray-500">{{{factor1.label}}}</span>
+      </div>
+      <p class="text-5xl font-bold text-blue-500">{{{factor1.value}}}<span class="text-xl">{{{factor1.unit}}}</span></p>
+    </div>
+    <span class="text-4xl text-gray-400">×</span>
+    <div class="text-center">
+      <div class="border-b-2 border-blue-500 pb-1 mb-1">
+        <span class="text-sm text-gray-500">{{{factor2.label}}}</span>
+      </div>
+      <p class="text-5xl font-bold text-blue-500">{{{factor2.value}}}<span class="text-xl">{{{factor2.unit}}}</span></p>
+    </div>
+  </div>
+  <!-- サブ情報 -->
+  {{#if subItems}}<div class="flex justify-center gap-8 mt-8">{{#each subItems}}
+    <div class="flex items-center gap-2">
+      {{#if flag}}<div class="w-8 h-6 bg-{{{flagColor}}}-100 rounded flex items-center justify-center">
+        <span class="text-xs">{{{flag}}}</span>
+      </div>{{/if}}
+      <span class="text-sm text-gray-600">{{{text}}}</span>
+    </div>{{#unless @last}}<span class="text-gray-400">+</span>{{/unless}}{{/each}}
+  </div>{{/if}}
+  <!-- ボトムメッセージ -->
+  {{#if bottomMessage}}<div class="flex items-center justify-center mt-6">
+    <i class="fa-solid fa-caret-right text-blue-500 text-xl mr-2"></i>
+    <p class="text-xl text-gray-800">{{{bottomMessage}}} <span class="text-blue-500 font-bold">{{{highlightValue}}}</span> {{{bottomMessageSuffix}}}</p>
+  </div>{{/if}}
+</div>

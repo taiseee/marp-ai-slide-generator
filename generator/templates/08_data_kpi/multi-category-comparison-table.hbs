@@ -1,0 +1,31 @@
+<!-- 複数カテゴリ比較表 -->
+<div>
+  <h2 class="text-2xl font-bold text-gray-800">{{{title}}}</h2>
+  {{#if description}}<p class="text-sm text-gray-600 mb-2">{{{description}}}</p>{{/if}}
+  <table class="w-full text-xs border-collapse table-fixed">
+    <thead>
+      <tr>
+        <th class="p-1 {{#if labelWidth}}{{{labelWidth}}}{{else}}w-2/10{{/if}}"></th>
+        <th colspan="{{{leftCategory.products.length}}}" class="p-1 text-center border-b-2 border-gray-200 {{#if leftCategory.colWidth}}{{{leftCategory.colWidth}}}{{else}}w-4/10{{/if}}">
+          <span class="font-bold text-sm text-gray-800">{{{leftCategory.name}}}</span>
+        </th>
+        <th colspan="{{{rightCategory.products.length}}}" class="p-1 text-center border-b-2 border-gray-200 {{#if rightCategory.colWidth}}{{{rightCategory.colWidth}}}{{else}}w-4/10{{/if}}">
+          <span class="font-bold text-sm text-gray-800">{{{rightCategory.name}}}</span>
+        </th>
+      </tr>
+      <tr>
+        <th class="p-1"></th>
+        {{#each leftCategory.products}}<th class="p-1 text-center {{#if (eq color 'blue')}}bg-blue-500{{else if (eq color 'green')}}bg-green-600{{else}}bg-gray-500{{/if}} text-white text-2xs font-medium">{{{name}}}</th>{{/each}}
+        {{#each rightCategory.products}}<th class="p-1 text-center {{#if (eq color 'green')}}bg-green-600{{else if (eq color 'blue')}}bg-blue-500{{else}}bg-gray-500{{/if}} text-white text-2xs font-medium">{{{name}}}</th>{{/each}}
+      </tr>
+    </thead>
+    <tbody class="align-top">
+      {{#each rows}}<tr class="border-b border-gray-100">
+        <td class="p-1 text-2xs text-gray-600 font-medium align-top">{{{label}}}</td>
+        {{#if leftColspan}}<td colspan="{{{leftColspan}}}" class="p-1 text-center text-2xs align-top">{{#each leftValues}}{{{this}}}{{/each}}</td>{{else}}{{#each leftValues}}<td class="p-1 {{#if ../compact}}text-center text-2xs{{else}}text-3xs text-gray-600{{/if}} align-top">{{{this}}}</td>{{/each}}{{/if}}
+        {{#if rightColspan}}<td colspan="{{{rightColspan}}}" class="p-1 text-center text-2xs align-top">{{#each rightValues}}{{{this}}}{{/each}}</td>{{else}}{{#each rightValues}}<td class="p-1 {{#if ../compact}}text-center text-2xs{{else}}text-3xs text-gray-600{{/if}} align-top">{{{this}}}</td>{{/each}}{{/if}}
+      </tr>{{/each}}
+    </tbody>
+  </table>
+  {{#if footnote}}<div class="text-right text-3xs text-gray-400 mt-1">{{{footnote}}}</div>{{/if}}
+</div>

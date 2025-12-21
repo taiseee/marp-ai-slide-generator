@@ -1,0 +1,24 @@
+<!-- 代表者紹介スライド -->
+<div class="grid grid-cols-2 gap-8">
+  <div class="space-y-2">
+    <div class="flex flex-col gap-1">
+      <h2 class="text-2xl font-bold text-gray-800">{{{position}}}</h2>
+      <div class="text-sm">{{{company}}}</div>
+      {{#if title}}<div class="text-sm">{{{title}}}</div>{{/if}}
+      <div class="text-base">{{{name}}}</div>
+      {{#if social}}<div class="flex items-center gap-2">
+        <img src="{{{social.icon}}}" alt="SNS アイコン" class="w-3 h-3">
+        <span class="text-gray-700 text-xs">{{{social.account}}}</span>
+      </div>{{/if}}
+      {{#if workHistory}}<div class="flex items-center gap-3">{{#each workHistory}}
+        <img src="{{{src}}}" alt="{{{alt}}}" class="h-3 w-auto object-contain">{{/each}}
+      </div>{{/if}}
+    </div>
+    <div class="text-2xs space-y-2 text-gray-700">{{#each biography}}
+      <p>{{{this}}}</p>{{/each}}
+    </div>
+  </div>
+  <div class="flex items-center justify-center">
+    <img src="{{{photo.src}}}" alt="{{{photo.alt}}}" class="w-full h-auto rounded-full shadow-lg">
+  </div>
+</div>

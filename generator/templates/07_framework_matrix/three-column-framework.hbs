@@ -1,0 +1,24 @@
+<!-- 3列フレームワーク概要スライド -->
+<div class="h-screen">
+  <div class="mb-4">
+    <h2 class="text-2xl font-bold text-gray-800">{{{title}}}</h2>
+    {{#if description}}<p class="text-sm text-gray-600">{{{description}}}</p>{{/if}}
+  </div>
+  <div class="grid grid-cols-3 gap-4">{{#each categories}}
+    <div class="bg-white rounded-lg border-2 border-gray-200">
+      <div class="{{#if headerColor}}{{{headerColor}}}{{else}}bg-blue-400{{/if}} text-white p-2 rounded-t-lg">
+        <div class="text-sm font-medium mb-2">{{{name}}}</div>
+        <div class="text-xs">{{{description}}}</div>
+      </div>
+      <div class="p-2 flex flex-col gap-2">{{#each subcategories}}
+        <div>
+          <div class="text-2xs font-semibold text-blue-400">{{{name}}}</div>{{#each items}}
+          <div class="text-3xs text-gray-700">• {{{this}}}</div>{{/each}}
+        </div>{{/each}}
+      </div>
+    </div>{{/each}}
+  </div>
+  {{#if source}}<div class="mt-1 text-4xs text-gray-500">
+    出典: <a href="{{{source.url}}}">{{{source.name}}}</a>
+  </div>{{/if}}
+</div>

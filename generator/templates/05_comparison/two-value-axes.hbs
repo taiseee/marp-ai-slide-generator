@@ -1,0 +1,21 @@
+<!-- 2つの価値軸説明 -->
+<div class="mb-2">
+  <h2 class="text-xl font-bold text-gray-800">{{{title}}}</h2>
+  {{#if description}}<p class="text-2xs text-gray-600">{{{description}}}</p>{{/if}}
+</div>
+<div class="grid grid-cols-2 gap-4">{{#each axes}}
+  <div class="bg-white p-4 rounded-lg border border-gray-200">
+    <div class="flex items-center gap-2 mb-3">
+      <div class="w-8 h-8 bg-gray-800 rounded flex items-center justify-center">
+        <i class="fa-solid {{#if icon}}{{{icon}}}{{else}}fa-bullseye{{/if}} text-white text-xs"></i>
+      </div>
+      <h3 class="text-sm font-bold text-gray-800">{{{title}}}</h3>
+    </div>
+    {{#if summary}}<p class="text-2xs text-gray-600 mb-2">{{{summary}}}</p>{{/if}}
+    <div class="space-y-2">{{#each values}}
+      <div class="bg-gray-50 p-2 rounded">
+        <p class="text-2xs text-gray-700">{{{description}}}</p>
+      </div>{{/each}}
+    </div>
+  </div>{{/each}}
+</div>

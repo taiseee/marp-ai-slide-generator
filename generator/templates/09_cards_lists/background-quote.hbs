@@ -1,0 +1,14 @@
+<!-- 背景・課題引用スライド -->
+<h2 class="text-xl font-bold text-gray-800 mb-4">{{{title}}}</h2>
+<div class="grid grid-cols-[80px_1fr] gap-4 items-start">
+  <div class="flex flex-col items-center">
+    <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-2">
+      <i class="fa-solid fa-quote-left fa-lg text-gray-400"></i>
+    </div>
+    {{#if speaker}}<p class="text-2xs text-gray-500 text-center">{{{speaker}}}</p>{{/if}}
+  </div>
+  <div class="bg-gray-50 p-4 rounded-lg">
+    {{#if quoteTitle}}<p class="text-sm font-semibold text-gray-800 mb-2">{{{quoteTitle}}}</p>{{/if}}
+    <p class="text-sm text-gray-700 leading-relaxed">{{{quoteText}}}</p>
+  </div>
+</div>

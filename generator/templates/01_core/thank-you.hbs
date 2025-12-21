@@ -1,0 +1,9 @@
+<!-- _class: title -->
+<!-- 終了スライド -->
+<div>
+  <div class="absolute bottom-12 left-8 flex items-center space-x-4">
+    {{#if logo}}<img src="{{{logo.src}}}" alt="{{{logo.alt}}}" class="{{#if logo.width}}{{{logo.width}}}{{else}}w-12{{/if}} {{#if logo.height}}{{{logo.height}}}{{else}}h-7{{/if}}">{{/if}}
+    <div class="text-2xl font-medium text-gray-700">{{{message}}}</div>
+  </div>
+{{#if subtitle}}  <div class="absolute bottom-6 left-8 text-sm text-gray-500">{{{subtitle}}}</div>
+{{/if}}</div>

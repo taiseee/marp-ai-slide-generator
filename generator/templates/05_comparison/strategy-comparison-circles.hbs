@@ -1,0 +1,32 @@
+<!-- 戦略比較・円形番号スライド -->
+<div class="mb-3">
+  <h2 class="text-xl font-bold text-gray-800">{{{title}}}</h2>
+  {{#if description}}<p class="text-2xs text-gray-600">{{{description}}}</p>{{/if}}
+</div>
+<div class="grid grid-cols-2 gap-4">
+  <div class="bg-white p-4 rounded-lg border border-gray-200">
+    <div class="flex items-center gap-3 mb-3">
+      <div class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center">
+        <span class="text-white text-base font-bold">A</span>
+      </div>
+      <h3 class="text-sm font-bold text-gray-800">{{{strategyA.name}}}</h3>
+    </div>
+    <ul class="text-2xs text-gray-700 space-y-1">{{#each strategyA.features}}
+      <li>{{{this}}}</li>{{/each}}
+    </ul>
+  </div>
+  <div class="bg-white p-4 rounded-lg border-2 border-gray-800">
+    <div class="flex items-center gap-3 mb-3">
+      <div class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center">
+        <span class="text-white text-base font-bold">B</span>
+      </div>
+      <div>
+        <h3 class="text-sm font-bold text-gray-800">{{{strategyB.name}}}</h3>{{#if strategyB.recommended}}
+        <span class="text-3xs bg-gray-800 text-white px-1 rounded">推奨</span>{{/if}}
+      </div>
+    </div>
+    <ul class="text-2xs text-gray-700 space-y-1">{{#each strategyB.features}}
+      <li>{{{this}}}</li>{{/each}}
+    </ul>
+  </div>
+</div>

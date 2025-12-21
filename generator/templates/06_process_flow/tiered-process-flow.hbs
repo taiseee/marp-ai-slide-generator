@@ -1,0 +1,90 @@
+<!-- tiered-process-flow: 階層型プロセスフロー -->
+<h2 class="text-2xl font-bold text-gray-800">{{{title}}}</h2>
+<!-- メインコンテンツ -->
+<div class="flex gap-3">
+  <!-- 左：メインプロセスボックス -->
+  <div class="bg-white rounded-xl border-4 border-blue-300 p-3 w-5/10">
+    <!-- ヘッダー部分 -->
+    <div class="flex items-center gap-2 mb-2">
+      <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+        <i class="{{{mainProcess.icon}}} text-blue-600 text-lg"></i>
+      </div>
+      <h3 class="text-lg font-bold text-blue-800">{{{mainProcess.title}}}</h3>
+    </div>
+    <!-- ステップ形式（横並び） -->
+    <div class="flex items-center gap-2">
+{{#each mainProcess.steps}}
+{{#unless @first}}
+      <i class="fa-solid fa-chevron-right text-blue-400 text-xs"></i>
+{{/unless}}
+      <div class="flex flex-col items-center text-center">
+        <div class="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center mb-1">
+          <span class="text-white text-2xs font-bold">{{{add @index 1}}}</span>
+        </div>
+        <span class="text-2xs font-bold text-blue-700">{{{title}}}</span>
+        <span class="text-3xs text-gray-600">{{{description}}}</span>
+      </div>
+{{/each}}
+    </div>
+  </div>
+  <!-- 右：派生プロセス（横並び） -->
+  <div class="flex flex-col w-5/10">
+    <div class="flex items-center gap-2">
+      <i class="fa-solid fa-arrow-right text-blue-500 text-lg"></i>
+{{#each branchProcesses}}
+{{#unless @first}}
+      <i class="fa-solid fa-arrow-right text-blue-500 text-sm"></i>
+{{/unless}}
+      <div class="bg-blue-600 rounded-lg border-2 border-white p-1.5">
+        <div class="flex items-center gap-1">
+          <div class="w-6 h-6 bg-white rounded-full flex items-center justify-center">
+            <i class="{{{icon}}} text-blue-600 text-2xs"></i>
+          </div>
+          <div>
+            <h3 class="text-2xs font-bold text-white">{{{title}}}</h3>
+          </div>
+        </div>
+      </div>
+{{/each}}
+    </div>
+    <div class="flex justify-center items-center h-full gap-2">
+      <i class="fa-solid fa-arrow-up text-blue-500 text-2xl"></i>
+      <i class="fa-solid fa-arrow-down text-blue-500 text-2xl"></i>
+    </div>
+  </div>
+</div>
+<!-- 下段：セカンダリプロセス（横長） -->
+<div class="flex mt-2">
+  <div class="w-3/10 flex items-center justify-center">
+    <div class="flex flex-col">
+      <i class="fa-solid fa-arrow-down text-blue-500 text-2xl"></i>
+      <i class="fa-solid fa-arrow-right text-blue-500 text-2xl ml-4"></i>
+    </div>
+  </div>
+  <div class="w-7/10 bg-blue-900 rounded-xl border-2 border-blue-300 p-3 flex items-center gap-4">
+    <!-- アイコン＋タイトル -->
+    <div class="flex items-center gap-2">
+      <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+        <i class="{{{secondaryProcess.icon}}} text-blue-800 text-lg"></i>
+      </div>
+      <h3 class="text-lg font-bold text-white">{{{secondaryProcess.title}}}</h3>
+    </div>
+    <!-- ステップ形式（横並び） -->
+    <div class="flex items-center gap-2">
+{{#each secondaryProcess.steps}}
+{{#unless @first}}
+      <i class="fa-solid fa-chevron-right text-blue-300 text-xs"></i>
+{{/unless}}
+      <div class="flex flex-col items-center text-center">
+        <div class="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center mb-1">
+          <span class="text-blue-900 text-2xs font-bold">{{{add @index 1}}}</span>
+        </div>
+        <span class="text-2xs font-bold text-white">{{{title}}}</span>
+        <span class="text-3xs text-blue-200">{{{description}}}</span>
+      </div>
+{{/each}}
+    </div>
+  </div>
+</div>
+<!-- まとめ -->
+<p class="text-base font-bold text-blue-700 text-center mt-3">{{{summary}}}</p>

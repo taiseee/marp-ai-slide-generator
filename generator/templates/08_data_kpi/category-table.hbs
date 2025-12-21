@@ -1,0 +1,23 @@
+<!-- 分類テーブルスライド -->
+<h1 class="text-2xl font-bold mb-1">{{{title}}}</h1>
+{{#if description}}<p class="text-xs text-gray-600 mb-3">{{{description}}}</p>{{/if}}
+<div class="overflow-x-auto">
+  <table class="w-full border-collapse text-2xs leading-tight">
+    <thead>
+      <tr>
+        <th class="border border-gray-300 p-2 bg-gray-800 text-white w-[12%] text-xs"></th>{{#each categories}}
+        <th class="border border-gray-300 p-2 bg-gray-800 text-white text-xs" colspan="{{{subCategories.length}}}">{{{name}}}</th>{{/each}}
+      </tr>
+      <tr>
+        <th class="border border-gray-300 p-2 bg-gray-100 text-2xs"></th>{{#each categories}}{{#each subCategories}}
+        <th class="border border-gray-300 p-2 bg-gray-50 w-[22%] text-2xs">{{{this}}}</th>{{/each}}{{/each}}
+      </tr>
+    </thead>
+    <tbody>{{#each rows}}
+      <tr>
+        <td class="border border-gray-300 p-2 font-bold bg-gray-100 text-2xs">{{{label}}}</td>{{#each cells}}
+        <td class="border border-gray-300 p-2 text-2xs">{{{this}}}</td>{{/each}}
+      </tr>{{/each}}
+    </tbody>
+  </table>
+</div>

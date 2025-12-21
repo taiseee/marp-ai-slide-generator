@@ -1,0 +1,4 @@
+marp: true
+mermaid: true
+html: true
+allowLocalFiles: true 

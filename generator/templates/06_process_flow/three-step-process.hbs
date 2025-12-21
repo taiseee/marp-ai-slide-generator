@@ -1,0 +1,19 @@
+<!-- 3ステップアプローチ -->
+<h2 class="text-xl font-bold text-gray-800 mb-2">{{{title}}}</h2>
+{{#if description}}<p class="text-2xs text-gray-600 mb-3">{{{description}}}</p>{{/if}}
+<div class="flex items-center gap-2">{{#each steps}}{{#unless @first}}
+  <div class="text-lg text-gray-400"><i class="fa-solid fa-arrow-right"></i></div>{{/unless}}
+  <div class="{{#if @last}}bg-gray-100 border-2 border-gray-800{{else}}bg-white border border-gray-200{{/if}} p-3 rounded-lg flex-1">
+    <div class="text-center">
+      <div class="text-3xs text-gray-500">STEP</div>
+      <div class="w-8 h-8 {{#if @first}}bg-gray-800{{else if @last}}bg-gray-800{{else}}bg-gray-600{{/if}} rounded-full flex items-center justify-center mx-auto mb-1">
+        <span class="text-white text-sm font-bold">{{#if stepNumber}}{{{stepNumber}}}{{else}}{{{add @index 1}}}{{/if}}</span>
+      </div>
+      <div class="text-xs font-semibold text-gray-800 mb-1">{{#if stepTitle}}{{{stepTitle}}}{{else}}{{{title}}}{{/if}}</div>
+      {{#if items}}<ul class="text-2xs text-gray-600 text-left list-disc pl-3">{{#each items}}
+        <li>{{{this}}}</li>{{/each}}
+      </ul>{{/if}}
+      {{#if stepContent}}<p class="text-2xs text-gray-600 text-left">{{{stepContent}}}</p>{{/if}}
+    </div>
+  </div>{{/each}}
+</div>

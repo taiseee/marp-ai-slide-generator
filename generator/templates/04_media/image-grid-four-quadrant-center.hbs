@@ -1,0 +1,37 @@
+<div class="h-full relative bg-gray-50">
+  <!-- 2x2グリッド -->
+  <div class="grid grid-cols-2 grid-rows-2 h-full gap-1">
+    {{#each quadrants}}
+    <div class="relative bg-gray-200">
+      {{#if image}}
+      <img src="{{image}}" alt="{{label}}" class="absolute inset-0 w-full h-full object-cover">
+      {{else}}
+      <div class="absolute inset-0 flex items-center justify-center">
+        <span class="text-gray-500">画像プレースホルダー</span>
+      </div>
+      {{/if}}
+      <div class="absolute {{#if (eq position 'top-left')}}bottom-4 left-4{{/if}}{{#if (eq position 'top-right')}}top-4 left-1/2 transform -translate-x-1/2{{/if}}{{#if (eq position 'bottom-left')}}bottom-4 left-4{{/if}}{{#if (eq position 'bottom-right')}}bottom-4 right-4{{/if}}">
+        <span class="text-blue-600 text-xl font-bold">{{label}}</span>
+      </div>
+    </div>
+    {{/each}}
+  </div>
+  <!-- 中央のプロダクトイメージ -->
+  <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+    <div class="flex flex-col items-center">
+      <div class="relative w-48 h-32 bg-white rounded-xl shadow-lg overflow-hidden">
+        {{#if centerImage}}
+        <img src="{{centerImage}}" alt="{{centerLabel}}" class="absolute inset-0 w-full h-full object-cover">
+        {{else}}
+        <div class="absolute inset-0 flex items-center justify-center">
+          <span class="text-gray-400 text-sm">製品画像</span>
+        </div>
+        {{/if}}
+        <!-- 画像下部キャプション -->
+        <div class="absolute bottom-0 left-0 right-0 py-1 px-2">
+          <p class="text-blue-600 text-xl font-bold text-center">{{centerLabel}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

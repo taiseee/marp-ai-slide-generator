@@ -1,0 +1,49 @@
+<!-- AI活用と変革の4象限（プロダクト×人の二軸） -->
+<h2 class="text-2xl font-bold text-gray-800">{{{title}}}</h2>
+<p class="text-base text-gray-600">
+  <span class="font-bold text-blue-700">{{{blueWord}}}</span>×<span class="font-bold text-green-700">{{{greenWord}}}</span>{{{leadCopy}}}
+</p>
+<div class="flex gap-3">
+  <div class="flex flex-col justify-between text-2xs font-semibold text-gray-600 py-6">
+    <span>{{{yAxisTop}}}</span>
+    <div class="flex-1 border border-gray-300 w-0 mx-4 my-2"></div>
+    <span>{{{yAxisBottom}}}</span>
+  </div>
+  <div class="flex-1 flex flex-col gap-2">
+    <div class="grid grid-cols-2 gap-4">
+{{#each quadrants}}
+      <div class="rounded-2xl border {{#if (eq color 'blue')}}border-blue-200{{else}}border-green-200{{/if}} {{#if highlighted}}{{#if (eq color 'blue')}}bg-blue-50{{else}}bg-green-50{{/if}}{{else}}bg-white{{/if}} shadow-sm p-4">
+        <p class="text-xs font-bold {{#if (eq color 'blue')}}text-blue-700{{else}}text-green-700{{/if}} mb-1">{{{label}}}</p>
+{{#if items}}
+{{#if (gt (length items) 1)}}
+        <div class="flex gap-2">
+{{#each items}}
+          <div class="flex-1{{#if highlighted}} {{#if (eq ../color 'blue')}}bg-blue-100{{else}}bg-green-100{{/if}} rounded-xl p-1{{/if}}">
+            <p class="text-xs font-bold mb-1">{{{title}}}</p>
+            <p class="text-2xs text-gray-700 leading-snug">{{{description}}}</p>
+          </div>
+{{#unless @last}}
+          <div class="border border-gray-300"></div>
+{{/unless}}
+{{/each}}
+        </div>
+{{else}}
+{{#each items}}
+        <p class="text-sm font-semibold mb-1">{{{title}}}</p>
+        <p class="text-2xs text-gray-700 leading-snug">{{{description}}}</p>
+{{/each}}
+{{/if}}
+{{else}}
+        <p class="text-sm font-semibold mb-1">{{{subCategory}}}</p>
+        <p class="text-2xs text-gray-700 leading-snug">{{{description}}}</p>
+{{/if}}
+      </div>
+{{/each}}
+    </div>
+    <div class="flex justify-between items-center text-2xs font-semibold text-gray-600">
+      <span>{{{xAxisLeft}}}</span>
+      <div class="flex-1 border border-gray-300 mx-4"></div>
+      <span>{{{xAxisRight}}}</span>
+    </div>
+  </div>
+</div>

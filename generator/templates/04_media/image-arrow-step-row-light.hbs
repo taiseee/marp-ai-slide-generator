@@ -1,0 +1,18 @@
+<!-- 画像ステップ（明るい背景・横並び） -->
+<div class="h-full p-6">
+  <h2 class="text-xl font-bold text-gray-800 text-center mb-4">{{{title}}}</h2>
+  <div class="flex gap-4 h-3/4">{{#each years}}
+    {{#unless @first}}<div class="flex items-center">
+      <i class="fa-solid fa-arrow-right text-{{#if highlight}}blue-500{{else}}gray-400{{/if}}"></i>
+    </div>{{/unless}}
+    <div class="flex-1 flex flex-col">
+      <div class="flex-1 {{#if highlight}}bg-blue-50 border-2 border-blue-500{{else}}bg-gray-100{{/if}} rounded-lg p-2 mb-2 flex items-center justify-center">
+        {{#if image}}<img src="{{{image}}}" alt="{{{year}}}" class="max-h-full object-contain">{{else}}<span class="text-{{#if highlight}}blue-400{{else}}gray-400{{/if}}">画像</span>{{/if}}
+      </div>
+      <div class="text-center">
+        <p class="text-lg font-bold text-{{#if highlight}}blue-500{{else}}gray-800{{/if}}">{{{year}}}</p>
+        {{#if description}}<p class="text-xs text-{{#if highlight}}blue-600{{else}}gray-500{{/if}}">{{{description}}}</p>{{/if}}
+      </div>
+    </div>{{/each}}
+  </div>
+</div>

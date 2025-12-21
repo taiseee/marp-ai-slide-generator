@@ -1,0 +1,32 @@
+<!-- コアから項目へのフロー -->
+<div>
+  <div class="mb-4">
+    <h2 class="text-2xl font-bold text-gray-800">{{{title}}}</h2>
+    {{#if description}}<p class="text-sm text-gray-600 mt-2">{{{description}}}</p>{{/if}}
+  </div>
+  <div class="flex items-center justify-center">
+    <!-- 左側の中央コア -->
+    <div class="bg-gray-600 text-white p-6 rounded-full flex items-center justify-center shrink-0 w-44 h-44 aspect-square ml-16">
+      <div class="text-center">
+        <div class="text-lg font-bold mb-1">{{{core.titleLine1}}}</div>
+        {{#if core.titleLine2}}<div class="text-lg font-bold mb-1">{{{core.titleLine2}}}</div>{{/if}}
+        {{#if core.subtitleLine1}}<div class="text-xs">{{{core.subtitleLine1}}}</div>{{/if}}
+        {{#if core.subtitleLine2}}<div class="text-xs">{{{core.subtitleLine2}}}</div>{{/if}}
+      </div>
+    </div>
+    <!-- 矢印 -->
+    <div class="flex flex-col items-center mx-8">
+      <div class="text-3xl text-gray-400 mb-2">→</div>
+    </div>
+    <!-- 右側の項目ボックス -->
+    <div class="flex flex-col space-y-4">{{#each items}}
+      <div class="bg-gray-50 p-3 rounded-lg border-2 border-gray-400 flex items-center gap-2 w-full">
+        <div class="bg-gray-600 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shrink-0">{{{label}}}</div>
+        <div>
+          <div class="text-xs font-bold text-gray-800">{{{title}}}</div>
+          <div class="text-3xs text-gray-600">{{{description}}}</div>
+        </div>
+      </div>{{/each}}
+    </div>
+  </div>
+</div>

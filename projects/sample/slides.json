@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "theme": "deskrex",
+    "header": "Sample Presentation",
+    "footer": "@your-handle"
+  },
+  "slides": [
+    {
+      "type": "title-cover",
+      "data": {
+        "mainTitle": "Welcome to Marp AI Slide Generator",
+        "subtitle": "Create beautiful presentations with AI assistance"
+      }
+    },
+    {
+      "type": "section-major",
+      "data": {
+        "number": "01",
+        "title": "Getting Started"
+      }
+    },
+    {
+      "type": "three-icon-text-cards",
+      "data": {
+        "title": "Key Features",
+        "cards": [
+          {
+            "icon": "fa-solid fa-file-code",
+            "iconColor": "blue",
+            "title": "JSON-Based",
+            "description": "Define slides in JSON format with 80+ templates"
+          },
+          {
+            "icon": "fa-solid fa-robot",
+            "iconColor": "green",
+            "title": "AI-Powered",
+            "description": "Works with Claude, GPT, Gemini AI agents"
+          },
+          {
+            "icon": "fa-solid fa-file-pdf",
+            "iconColor": "orange",
+            "title": "Multi-Format",
+            "description": "Export to PDF, PPTX, or HTML with one command"
+          }
+        ]
+      }
+    },
+    {
+      "type": "thank-you",
+      "data": {
+        "message": "Thank You!",
+        "subtitle": "Start creating your presentations today"
+      }
+    }
+  ]
+}

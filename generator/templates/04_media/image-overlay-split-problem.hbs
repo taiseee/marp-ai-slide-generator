@@ -1,0 +1,37 @@
+<div class="h-full relative">
+  <!-- 背景画像 -->
+  {{#if backgroundImage}}
+  <img src="{{backgroundImage}}" alt="" class="absolute inset-0 w-full h-full object-cover">
+  {{else}}
+  <div class="absolute inset-0 bg-gray-200 flex items-center justify-center">
+    <span class="text-gray-400 text-lg">背景画像</span>
+  </div>
+  {{/if}}
+  <!-- コンテンツ -->
+  <div class="relative h-full flex flex-col justify-center gap-4">
+    {{#if title}}
+    <!-- タイトル・説明エリア -->
+    <div class="px-6">
+      <div class="bg-white/{{#if opacity}}{{opacity}}{{else}}70{{/if}} px-3 py-2 rounded-lg inline-block">
+        <h2 class="text-xl font-bold text-gray-800">{{{title}}}</h2>
+        {{#if description}}<p class="text-sm text-gray-600">{{{description}}}</p>{{/if}}
+      </div>
+    </div>
+    {{/if}}
+    <!-- 左右分割コンテンツ -->
+    <div class="grid grid-cols-2 gap-4 px-6">
+      <!-- 左側 -->
+      <div class="bg-white/{{#if opacity}}{{opacity}}{{else}}70{{/if}} p-4 rounded-lg border border-gray-300">
+        {{#each left.lines}}
+        <p class="text-gray-800 text-sm font-bold leading-relaxed">{{this}}</p>
+        {{/each}}
+      </div>
+      <!-- 右側 -->
+      <div class="bg-white/{{#if opacity}}{{opacity}}{{else}}70{{/if}} p-4 rounded-lg border border-gray-300">
+        {{#each right.lines}}
+        <p class="text-gray-800 text-sm font-bold leading-relaxed">{{this}}</p>
+        {{/each}}
+      </div>
+    </div>
+  </div>
+</div>

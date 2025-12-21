@@ -1,0 +1,14 @@
+<!-- 3列統計情報（アイコン付きカード） -->
+<div class="h-full p-6">
+  <h2 class="text-xl font-bold text-gray-800 text-center mb-6">{{{title}}}</h2>
+  <div class="flex gap-6 justify-center">{{#each stats}}
+    <div class="w-64 bg-white border border-gray-200 rounded-xl p-6 text-center shadow-sm">
+      <div class="w-16 h-16 bg-{{{color}}}-100 rounded-full flex items-center justify-center mx-auto mb-4">
+        <i class="fa-solid fa-{{{icon}}} text-{{{color}}}-500 text-2xl"></i>
+      </div>
+      <p class="text-sm text-gray-600 mb-2">{{{label}}}</p>
+      <p class="text-4xl font-bold text-gray-800">{{{value}}}<span class="text-lg text-blue-500">{{{unit}}}</span></p>
+      {{#if trend}}<p class="text-xs text-green-500 mt-2"><i class="fa-solid fa-arrow-up mr-1"></i>{{{trend}}}</p>{{/if}}
+    </div>{{/each}}
+  </div>
+</div>

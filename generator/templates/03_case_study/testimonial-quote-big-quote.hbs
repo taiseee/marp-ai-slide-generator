@@ -1,0 +1,23 @@
+<!-- 大きな引用符を使ったデザイン -->
+<div class="h-full p-8 flex flex-col justify-center">
+  <div class="relative">
+    <!-- 引用符 -->
+    <div class="absolute -top-4 -left-2 text-8xl text-blue-200 font-serif">"</div>
+    <!-- 引用文 -->
+    <div class="pl-12 pr-8">
+      <p class="text-2xl text-gray-800 leading-relaxed">{{{quoteText}}} {{#if highlight}}<span class="text-blue-500 font-bold">{{{highlight}}}</span>{{/if}} {{#if quoteSuffix}}{{{quoteSuffix}}}{{/if}}</p>
+    </div>
+    <!-- 引用符（閉じ） -->
+    <div class="absolute -bottom-8 right-8 text-8xl text-blue-200 font-serif">"</div>
+  </div>
+  <!-- 発言者情報 -->
+  <div class="flex items-center gap-4 mt-12 pl-12">
+    {{#if personImage}}<img src="{{{personImage}}}" alt="{{{personName}}}" class="w-16 h-16 rounded-full object-cover">{{else}}<div class="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center">
+      <i class="fa-solid fa-user text-gray-400 text-2xl"></i>
+    </div>{{/if}}
+    <div>
+      <p class="text-lg font-bold text-gray-800">{{{personName}}}</p>
+      <p class="text-sm text-gray-600">{{{personTitle}}}</p>
+    </div>
+  </div>
+</div>

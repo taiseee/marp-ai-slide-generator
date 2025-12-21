@@ -1,0 +1,59 @@
+<!-- 3ノード循環フロー図 -->
+<div class="flex flex-col gap-3">
+  <div>
+    <h2 class="text-2xl font-bold text-gray-800">{{{title}}}</h2>
+    {{#if description}}<p class="text-base text-gray-600">{{{description}}}</p>{{/if}}
+  </div>
+  <div class="flex-1 flex flex-col items-center">
+    <!-- Top Node -->
+    <div class="flex flex-col items-center mb-2">
+      <div class="w-36 h-14 rounded-full border-2 border-gray-700 bg-white flex flex-col items-center justify-center">
+        <span class="text-sm font-bold text-gray-800">{{nodes.[0].number}} {{nodes.[0].title}}</span>
+        <span class="text-2xs text-gray-600">{{nodes.[0].subtitle}}</span>
+      </div>
+    </div>
+    <!-- Middle Row: Left Edge + Center Icon + Right Edge -->
+    <div class="flex items-center justify-center gap-4 w-full">
+      <!-- Left Edge Label -->
+      <div class="text-2xs text-gray-700 text-center w-48">
+        <i class="fa-solid fa-arrow-up text-gray-500 mb-1"></i>
+        <div>{{{edges.[2].label}}}</div>
+        {{#if edges.[2].dimension}}<div class="text-gray-500">[Dimension: {{edges.[2].dimension}}]</div>{{/if}}
+      </div>
+      <!-- Center cycle arrows icon -->
+      <div class="flex items-center justify-center">
+        <i class="fa-solid fa-arrows-rotate text-5xl text-gray-300"></i>
+      </div>
+      <!-- Right Edge Label -->
+      <div class="text-2xs text-gray-700 text-center w-48">
+        <div>{{{edges.[0].label}}}</div>
+        {{#if edges.[0].dimension}}<div class="text-gray-500">[Dimension: {{edges.[0].dimension}}]</div>{{/if}}
+        <i class="fa-solid fa-arrow-down text-gray-500 mt-1"></i>
+      </div>
+    </div>
+    <!-- Bottom Row: Two Nodes with Edge Between -->
+    <div class="flex items-end justify-center gap-8 mt-2">
+      <!-- Left Node -->
+      <div class="flex flex-col items-center">
+        <div class="w-36 h-14 rounded-full border-2 border-gray-700 bg-white flex flex-col items-center justify-center">
+          <span class="text-sm font-bold text-gray-800">{{nodes.[2].number}} {{nodes.[2].title}}</span>
+          <span class="text-2xs text-gray-600">{{nodes.[2].subtitle}}</span>
+        </div>
+      </div>
+      <!-- Bottom Edge Label -->
+      <div class="text-2xs text-gray-700 text-center w-52 mb-4">
+        <i class="fa-solid fa-arrow-left text-gray-500 mb-1"></i>
+        <div>{{{edges.[1].label}}}</div>
+        {{#if edges.[1].dimension}}<div class="text-gray-500">[Dimension: {{edges.[1].dimension}}]</div>{{/if}}
+      </div>
+      <!-- Right Node -->
+      <div class="flex flex-col items-center">
+        <div class="w-36 h-14 rounded-full border-2 border-gray-700 bg-white flex flex-col items-center justify-center">
+          <span class="text-sm font-bold text-gray-800">{{nodes.[1].number}} {{nodes.[1].title}}</span>
+          <span class="text-2xs text-gray-600">{{nodes.[1].subtitle}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  {{#if summary}}<p class="text-lg font-bold text-gray-800 text-center">{{{summary}}}</p>{{/if}}
+</div>

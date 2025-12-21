@@ -1,0 +1,12 @@
+<!-- ラベル付き画像グリッド（3段スタック） -->
+<div class="h-full bg-gray-50 p-4">
+  <div class="grid grid-cols-{{years.length}} gap-2 h-4/5">{{#each years}}
+    <div class="flex flex-col gap-1">{{#each images}}
+      {{#if this}}<img src="{{{this}}}" alt="" class="h-1/3 object-cover rounded">{{else}}<div class="h-1/3 bg-{{#if ../highlight}}blue-100{{else}}gray-200{{/if}} rounded flex items-center justify-center text-{{#if ../highlight}}blue-400{{else}}gray-400{{/if}} text-xs">画像</div>{{/if}}{{/each}}
+    </div>{{/each}}
+  </div>
+  <!-- ラベル -->
+  <div class="grid grid-cols-{{years.length}} gap-2 mt-2">{{#each years}}
+    <p class="text-center text-{{#if highlight}}blue-600{{else}}gray-700{{/if}} text-xl font-bold">{{{year}}}</p>{{/each}}
+  </div>
+</div>

@@ -1,0 +1,59 @@
+<div class="flex flex-col gap-4">
+  <!-- タイトル -->
+  <div>
+    <h2 class="text-2xl font-bold text-gray-800">{{{title}}}</h2>
+    {{#if description}}<p class="text-base text-gray-600">{{{description}}}</p>{{/if}}
+  </div>
+  <!-- 数式 -->
+  <div class="flex items-center justify-center gap-3">
+    <div class="bg-gray-100 border border-gray-300 rounded-full px-4 py-2">
+      <span class="text-sm font-bold text-gray-800">{{formula.result}}</span>
+    </div>
+    <span class="text-lg text-gray-400">=</span>
+    <div class="bg-{{formula.factor1Color}}-100 border border-{{formula.factor1Color}}-300 rounded-full px-4 py-2">
+      <span class="text-sm font-bold text-{{formula.factor1Color}}-600">{{formula.factor1}}</span>
+    </div>
+    <span class="text-lg text-gray-400">×</span>
+    <div class="bg-{{formula.factor2Color}}-100 border border-{{formula.factor2Color}}-300 rounded-full px-4 py-2">
+      <span class="text-sm font-bold text-{{formula.factor2Color}}-600">{{formula.factor2}}</span>
+    </div>
+  </div>
+  <!-- サイクル図（3行構成） -->
+  <div class="flex flex-col items-center gap-3">
+    <!-- 上段 -->
+    <div class="flex items-center justify-center gap-4">
+      <div class="bg-white border-2 border-gray-800 rounded-lg px-4 py-2 flex items-center gap-2">
+        <span class="text-sm font-bold text-gray-800">{{#if phases.topLeft.icon}}<i class="fa-solid fa-{{phases.topLeft.icon}} mr-1"></i>{{/if}}{{phases.topLeft.label}}</span>
+        {{#if phases.topLeft.description}}<span class="text-2xs text-gray-600">{{phases.topLeft.description}}</span>{{/if}}
+      </div>
+      <i class="fa-solid fa-arrow-right text-gray-400 text-base"></i>
+      <div class="bg-white border-2 border-gray-800 rounded-lg px-4 py-2 flex items-center gap-2">
+        <span class="text-sm font-bold text-gray-800">{{#if phases.topRight.icon}}<i class="fa-solid fa-{{phases.topRight.icon}} mr-1"></i>{{/if}}{{phases.topRight.label}}</span>
+        {{#if phases.topRight.description}}<span class="text-2xs text-gray-600">{{phases.topRight.description}}</span>{{/if}}
+      </div>
+    </div>
+    <!-- 中段: ↑ ↓ -->
+    <div class="flex items-center justify-center">
+      <i class="fa-solid fa-arrow-up text-gray-400 text-base mr-12"></i>
+      <i class="fa-solid fa-arrow-down text-gray-400 text-base ml-12"></i>
+    </div>
+    <!-- 下段 -->
+    <div class="flex items-center justify-center gap-4">
+      <div class="bg-white border-2 border-gray-800 rounded-lg px-4 py-2 flex items-center gap-2">
+        <span class="text-sm font-bold text-gray-800">{{#if phases.bottomLeft.icon}}<i class="fa-solid fa-{{phases.bottomLeft.icon}} mr-1"></i>{{/if}}{{phases.bottomLeft.label}}</span>
+        {{#if phases.bottomLeft.description}}<span class="text-2xs text-gray-600">{{phases.bottomLeft.description}}</span>{{/if}}
+      </div>
+      <i class="fa-solid fa-arrow-left text-gray-400 text-base"></i>
+      <div class="bg-white border-2 border-gray-800 rounded-lg px-4 py-2 flex items-center gap-2">
+        <span class="text-sm font-bold text-gray-800">{{#if phases.bottomRight.icon}}<i class="fa-solid fa-{{phases.bottomRight.icon}} mr-1"></i>{{/if}}{{phases.bottomRight.label}}</span>
+        {{#if phases.bottomRight.description}}<span class="text-2xs text-gray-600">{{phases.bottomRight.description}}</span>{{/if}}
+      </div>
+    </div>
+  </div>
+  <!-- 結論メッセージ -->
+  {{#if conclusion}}
+  <div class="text-center">
+    <p class="text-lg font-bold">{{{conclusion}}}</p>
+  </div>
+  {{/if}}
+</div>

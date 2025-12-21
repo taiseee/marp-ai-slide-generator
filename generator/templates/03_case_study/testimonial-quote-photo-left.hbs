@@ -1,0 +1,31 @@
+<!-- 推薦コメント（左に人物写真、右にコメント） -->
+<div class="h-full p-6">
+  <div class="flex gap-6 h-full">
+    <!-- 左側: 人物写真とロゴ -->
+    <div class="w-2/5 flex flex-col">
+      <div class="flex-1 bg-gray-100 rounded-xl flex items-center justify-center overflow-hidden">
+        {{#if personImage}}<img src="{{{personImage}}}" alt="{{{personName}}}" class="w-full h-full object-cover">{{else}}<span class="text-gray-400">人物写真</span>{{/if}}
+      </div>
+      <div class="mt-4 flex items-center gap-3">
+        {{#if companyLogo}}<img src="{{{companyLogo}}}" alt="{{{companyName}}}" class="w-24 h-12 object-contain">{{else}}<div class="w-24 h-12 bg-gray-200 rounded flex items-center justify-center">
+          <span class="text-gray-400 text-xs">ロゴ</span>
+        </div>{{/if}}
+        <div>
+          <p class="text-xs text-gray-500">{{{personTitle}}}</p>
+          <p class="text-sm font-bold text-gray-800">{{{personName}}}</p>
+        </div>
+      </div>
+    </div>
+    <!-- 右側: コメント -->
+    <div class="w-3/5 flex flex-col justify-center">
+      <div class="space-y-3">{{#each quotes}}
+        <p class="text-sm text-gray-700 leading-relaxed">{{{this}}}</p>{{/each}}
+      </div>
+    </div>
+  </div>
+  <!-- タイトル -->
+  <div class="absolute bottom-8 left-6 right-6">
+    <p class="text-2xl font-bold text-gray-800">{{{title}}}</p>
+    {{#if source}}<p class="text-xs text-gray-400 mt-1">【出典】{{{source}}}</p>{{/if}}
+  </div>
+</div>
