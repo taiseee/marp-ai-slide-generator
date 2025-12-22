@@ -1,0 +1,418 @@
+{
+  "meta": {
+    "theme": "deskrex",
+    "size": "16:9",
+    "paginate": true,
+    "header": "Marp AI Slide Generator",
+    "footer": "@deskrex.ai"
+  },
+  "slides": [
+    {
+      "type": "title-cover",
+      "data": {
+        "mainTitle": "Marp AI Slide Generator",
+        "subtitle": "Generate beautiful, on-brand slides just by writing JSON",
+        "company": "Deskrex",
+        "presenter": "@itarutomy",
+        "date": "2025.12"
+      }
+    },
+    {
+      "type": "section-major",
+      "data": {
+        "number": "01",
+        "title": "Challenges"
+      }
+    },
+    {
+      "type": "dual-perspective-challenges",
+      "data": {
+        "title": "Two Barriers in Creating Presentations",
+        "leftPersona": {
+          "label": "Design",
+          "icon": "fa-solid fa-palette",
+          "color": "blue"
+        },
+        "rightPersona": {
+          "label": "Efficiency",
+          "icon": "fa-solid fa-clock",
+          "color": "green"
+        },
+        "centerLabel": "Challenges",
+        "categoryColor": "gray",
+        "challenges": [
+          {
+            "category": "Skills",
+            "left": "Design sense required",
+            "right": "CSS knowledge essential"
+          },
+          {
+            "category": "Time",
+            "left": "Rebuilding from scratch every time",
+            "right": "Time-consuming to create"
+          },
+          {
+            "category": "Quality",
+            "left": "Difficult to unify formats",
+            "right": "Major rework for revisions"
+          }
+        ]
+      }
+    },
+    {
+      "type": "section-major",
+      "data": {
+        "number": "02",
+        "title": "Solution"
+      }
+    },
+    {
+      "type": "centered-image",
+      "data": {
+        "title": "Marp AI Slide Generator",
+        "description": "Auto-generate professional slides from JSON with AI agent integration",
+        "image": {
+          "src": "images/json_to_slide.png",
+          "alt": "JSON code to slide conversion image"
+        }
+      }
+    },
+    {
+      "type": "three-icon-text-cards",
+      "data": {
+        "title": "3 Key Features",
+        "cards": [
+          {
+            "icon": "fa-solid fa-code",
+            "iconColor": "text-blue-600",
+            "title": "JSON Definition",
+            "description": "No need to write Markdown directly. Just pass data as JSON to complete slides"
+          },
+          {
+            "icon": "fa-solid fa-robot",
+            "iconColor": "text-green-600",
+            "title": "AI Integration",
+            "description": "Auto-generate with AI agents like Claude Code, Cursor, and GPT"
+          },
+          {
+            "icon": "fa-solid fa-layer-group",
+            "iconColor": "text-purple-600",
+            "title": "30+ Templates",
+            "description": "Rich templates including timelines, comparison tables, and process flows"
+          }
+        ]
+      }
+    },
+    {
+      "type": "section-major",
+      "data": {
+        "number": "03",
+        "title": "Features"
+      }
+    },
+    {
+      "type": "step-timeline",
+      "data": {
+        "title": "Basic Workflow",
+        "description": "3 steps from JSON creation to PDF/PPTX output",
+        "steps": [
+          {
+            "title": "Create JSON",
+            "subtitle": "Just ask AI to do it"
+          },
+          {
+            "title": "Generate Markdown",
+            "subtitle": "Auto-convert with md_build.js"
+          },
+          {
+            "title": "Export to PDF/PPTX",
+            "subtitle": "Convert with pdf_build.sh"
+          }
+        ]
+      }
+    },
+    {
+      "type": "dual-challenge-conclusion",
+      "data": {
+        "title": "Traditional Method vs Marp AI Slide Generator",
+        "left": {
+          "icon": "file-powerpoint",
+          "label": "Traditional Slide Creation",
+          "challenges": [
+            "Open PowerPoint and create from scratch",
+            "Manually adjust design",
+            "Inconsistent formats",
+            "Time-consuming revisions"
+          ]
+        },
+        "right": {
+          "icon": "wand-magic-sparkles",
+          "label": "Marp AI Slide Generator",
+          "challenges": [
+            "Just tell AI the content",
+            "Unified design with templates",
+            "Brand guideline compliant",
+            "Edit JSON for instant updates"
+          ]
+        },
+        "conclusion": {
+          "icon": "rocket",
+          "label": "Benefits",
+          "points": [
+            "Drastically reduce creation time",
+            "Consistent design quality",
+            "Pro-quality slides for everyone"
+          ]
+        }
+      }
+    },
+    {
+      "type": "centered-image",
+      "data": {
+        "title": "JSON Structure Example",
+        "description": "Composed of two sections: meta and slides",
+        "image": {
+          "src": "images/json_structure.png",
+          "alt": "JSON structure example"
+        },
+        "imageWidth": "w-5/10"
+      }
+    },
+    {
+      "type": "section-major",
+      "data": {
+        "number": "04",
+        "title": "Templates"
+      }
+    },
+    {
+      "type": "six-modules-grid",
+      "data": {
+        "title": "Available Template Categories (30+ types)",
+        "leftModules": [
+          {
+            "number": "01",
+            "title": "Core",
+            "description": "Title, section dividers, table of contents, closing"
+          },
+          {
+            "number": "02",
+            "title": "Identity",
+            "description": "Company overview, profile, product introduction"
+          },
+          {
+            "number": "03",
+            "title": "Case Study",
+            "description": "Case studies, quotes, testimonials"
+          }
+        ],
+        "rightModules": [
+          {
+            "number": "04",
+            "title": "Media",
+            "description": "Image grids, galleries, video embeds"
+          },
+          {
+            "number": "05",
+            "title": "Comparison",
+            "description": "Before/After, 2-axis comparison, current vs target"
+          },
+          {
+            "number": "06",
+            "title": "Process",
+            "description": "Flowcharts, timelines, step-by-step"
+          }
+        ]
+      }
+    },
+    {
+      "type": "section-major",
+      "data": {
+        "number": "05",
+        "title": "AI Integration"
+      }
+    },
+    {
+      "type": "three-step-process",
+      "data": {
+        "title": "How to Integrate with AI Agents",
+        "steps": [
+          {
+            "stepNumber": "01",
+            "stepTitle": "Load CLAUDE.md",
+            "stepContent": "Detailed instructions included that Claude Code can understand (AGENTS.md also available for Codex)"
+          },
+          {
+            "stepNumber": "02",
+            "stepTitle": "Request in Natural Language",
+            "stepContent": "Just say 'Create this presentation' and AI generates the JSON"
+          },
+          {
+            "stepNumber": "03",
+            "stepTitle": "Auto Build",
+            "stepContent": "AI selects templates and outputs slides with consistent design"
+          }
+        ]
+      }
+    },
+    {
+      "type": "two-column-icon-list",
+      "data": {
+        "title": "Supported AI Agents",
+        "description": "Compatible with development environments and chat AI",
+        "leftItems": [
+          {
+            "icon": "terminal",
+            "title": "Claude Code",
+            "text": "Anthropic Official CLI"
+          },
+          {
+            "icon": "code",
+            "title": "Cursor",
+            "text": "AI Code Editor"
+          },
+          {
+            "icon": "window-maximize",
+            "title": "Windsurf",
+            "text": "Codeium's Editor"
+          }
+        ],
+        "rightItems": [
+          {
+            "icon": "gem",
+            "title": "Gemini",
+            "text": "Google AI"
+          },
+          {
+            "icon": "comment-dots",
+            "title": "ChatGPT",
+            "text": "OpenAI"
+          },
+          {
+            "icon": "robot",
+            "title": "Other LLMs",
+            "text": "CLAUDE.md/AGENTS.md compatible"
+          }
+        ]
+      }
+    },
+    {
+      "type": "centered-image",
+      "data": {
+        "title": "Image Generation Integration (nano-banana)",
+        "description": "Auto-generate slide images using Gemini API",
+        "image": {
+          "src": "images/ai_image_generation.png",
+          "alt": "AI image generation integration concept"
+        },
+        "imageWidth": "w-7/10"
+      }
+    },
+    {
+      "type": "section-major",
+      "data": {
+        "number": "06",
+        "title": "Tech Stack"
+      }
+    },
+    {
+      "type": "four-column-analysis",
+      "data": {
+        "title": "Technology Stack",
+        "columns": [
+          {
+            "header": "Marp",
+            "icon": "file-powerpoint",
+            "content": "Generate slides from Markdown. Supports PDF/PPTX/HTML output. VS Code preview integration."
+          },
+          {
+            "header": "Tailwind CSS",
+            "icon": "palette",
+            "content": "Utility-first CSS. Responsive support. Fully customizable."
+          },
+          {
+            "header": "Font Awesome",
+            "icon": "icons",
+            "content": "1000+ icons. Adjustable size and color. Professional appearance."
+          },
+          {
+            "header": "Mermaid",
+            "icon": "diagram-project",
+            "content": "Generate flowcharts, sequence diagrams, and Gantt charts from text."
+          }
+        ]
+      }
+    },
+    {
+      "type": "section-major",
+      "data": {
+        "number": "07",
+        "title": "Getting Started"
+      }
+    },
+    {
+      "type": "row-checklist",
+      "data": {
+        "title": "Setup Steps",
+        "description": "Start in 4 steps",
+        "items": [
+          "git clone https://github.com/itarutomy97/marp-ai-slide-generator",
+          "npm install to install dependencies",
+          "node generator/md_build.js projects/sample/slides.json to generate sample",
+          "./generator/pdf_build.sh to convert to PDF"
+        ]
+      }
+    },
+    {
+      "type": "row-checklist",
+      "data": {
+        "title": "VS Code Preview Setup",
+        "items": [
+          "Install Marp for VS Code extension",
+          "Add ./theme/deskrex.css to Marp: Themes in settings",
+          "Open .marp.md file and click preview icon"
+        ]
+      }
+    },
+    {
+      "type": "section-major",
+      "data": {
+        "number": "08",
+        "title": "Summary"
+      }
+    },
+    {
+      "type": "three-stat-columns-icon-cards",
+      "data": {
+        "title": "Value of Marp AI Slide Generator",
+        "stats": [
+          {
+            "icon": "bolt",
+            "color": "blue",
+            "value": "10x",
+            "label": "Faster Creation"
+          },
+          {
+            "icon": "palette",
+            "color": "green",
+            "value": "30+",
+            "label": "Templates"
+          },
+          {
+            "icon": "code-branch",
+            "color": "purple",
+            "value": "OSS",
+            "label": "Open Source"
+          }
+        ]
+      }
+    },
+    {
+      "type": "thank-you",
+      "data": {
+        "message": "Thank You",
+        "subtitle": "github.com/itarutomy97/marp-ai-slide-generator"
+      }
+    }
+  ]
+}
