@@ -24,7 +24,8 @@ style: |
         "src": "path/to/image.png",
         "alt": "画像の説明"
       },
-      "imageWidth": "w-8/10"  // Tailwindクラス形式で指定（省略時: w-10/10）
+      "imageWidth": "w-8/10",   // Tailwindクラス形式で指定（省略時: w-10/10）
+      "imageHeight": "h-6/10"  // Tailwindクラス形式で指定（省略可）
     }
   }
 
@@ -35,6 +36,13 @@ style: |
   - "w-1/2" (50%)
   - "w-2/3" (66.7%)
   - "w-3/4" (75%)
+
+  imageHeightの例:
+  - "h-6/10" (60%)
+  - "h-1/2" (50%)
+  - "h-2/3" (66.7%)
+  - "h-3/4" (75%)
+  - "h-full" (100%)
 -->
 <!-- 単一画像の詳細紹介スライド -->
 <div class="flex flex-col h-full">
@@ -44,7 +52,7 @@ style: |
     <p class="text-sm text-gray-600 mt-1">[画像の説明]</p>
   </div>
   <!-- 中央に大きな画像の表示 -->
-  <div class="flex items-center justify-center">
-    <img src="【画像パス】" alt="【画像説明】" class="w-8/10 object-contain">
+  <div class="flex-1 flex items-center justify-center">
+    <img src="https://placehold.co/800x450/e2e8f0/64748b?text=Placeholder+Image" alt="プレースホルダ画像" class="w-7/10 object-contain">
   </div>
 </div>

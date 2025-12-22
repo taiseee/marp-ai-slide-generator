@@ -6,7 +6,7 @@
     {{#if description}}<p class="text-sm text-gray-600 mt-1">{{{description}}}</p>{{/if}}
   </div>
   <!-- 中央に大きな画像の表示 -->
-  <div class="flex items-center justify-center">
-    <img src="{{{image.src}}}" alt="{{{image.alt}}}" class="{{#if imageWidth}}{{{imageWidth}}}{{else}}w-10/10{{/if}} object-contain">
+  <div class="flex-1 flex items-center justify-center">
+    <img src="{{{image.src}}}" alt="{{{image.alt}}}" class="{{#if imageWidth}}{{{imageWidth}}}{{/if}} {{#if imageHeight}}{{{imageHeight}}}{{/if}} object-contain">
   </div>
 </div>
